@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Exercise</title>
+</head>
+<body>
+  <script>
+    function greet1(){
+      console.log('Hello!');
+    }
+    greet1();
+
+    function greet(name) {
+      console.log(`Hello ${name}!`);
+    }
+
+    greet('Alice');
+    greet('Bob');
+
+    function greet2(name) {
+      // name is a falsy value if it is undefined, null, 0, false, NaN, or an empty string
+      if(!name) {  // if name is falsy
+        console.log('Hi there!');
+      } else {
+        console.log(`Hello ${name}!`);
+      }
+    }
+
+    greet2();
+
+    function convertToFahrenheit(celsius) {
+      let nFahrenheit = 0;
+      nFahrenheit = (celsius * 9 / 5) + 32;
+      return nFahrenheit;
+    }
+    
+    const numberF = convertToFahrenheit(25);
+    console.log(numberF);
+    
+    /*
+      // Mas Corto
+      function convertToFahrenheit(celsius) {
+        return (celsius * 9 / 5) + 32;
+      }
+      console.log(convertToFahrenheit(25));
+    */
+
+    function convertToCelsius(fahrenheit) {
+      let nCelsius = 0;
+      nCelsius = (fahrenheit - 32) * 5 / 9;
+      return nCelsius;
+    }
+
+    const numberC = convertToCelsius(86);
+    console.log(numberC);
+
+    /*
+      // Mas Corto
+      function convertToCelsius(fahrenheit) {
+          return (fahrenheit - 32) * 5 / 9;
+        }
+        console.log(convertToCelsius(86));
+    */
+
+    function convertTempeture(degrees, unit) {
+      const number = degrees;
+      if (unit === 'C') {
+        const fahrenheit = convertToFahrenheit(number);
+        return console.log(`${fahrenheit}F`);
+      } else if (unit === 'F') {
+        const celsius = convertToCelsius(number);
+        return console.log(`${celsius}C`);
+      }
+    }
+    
+    convertTempeture(25, 'C');
+    convertTempeture(86, 'F');
+    
+    /*
+      // Mas Corto
+      function convertTemperature(degrees, unit) {
+        if (unit === 'C') {
+          const result = convertToFahrenheit(degrees);
+          return `${result}F`;
+        } else if (unit === 'F') {
+          const result = convertToCelsius(degrees);
+          return `${result}C`;
+        }
+      }
+
+      console.log(convertTemperature(25, 'C'));
+      console.log(convertTemperature(86, 'F'));
+    */
+
+    function convertLength(length, from, to) {
+      if (from === 'miles' && to === 'km') {
+        const result = (length * 1.6) / 1;
+        return `${result} ${to}`;
+      } else  if (from === 'km' && to === 'miles') {
+        const result = (length * 1) / 1.6;
+        return `${result} ${to}`;
+      } else if (from === to) {
+        return `${length} ${to}`;
+      }
+    }
+
+    /*
+      // Mas corto
+      function convertLength(length, from, to) {
+        if (from === 'km' && to === 'miles') {
+          return `${length / 1.6} miles`;
+        } else if (from === 'miles' && to === 'km') {
+          return `${length * 1.6} km`;
+
+        // You can also do if (from === 'km' && to === 'km) { ... }
+        // if (from === to) is a trick you can use to save some code.
+        } else if (from === to) {
+          return `${length} ${to}`;
+        }
+      }
+    */
+
+    console.log(convertLength(50, 'miles', 'km'));
+    console.log(convertLength(32, 'km', 'miles'));
+    console.log(convertLength(50, 'km', 'km'));
+
+    /*
+      // Mas Corto
+      function convertLength(length, from, to) {
+        if (from === 'km' && to === 'miles') {
+          return `${length / 1.6} ${to}`;
+
+        } else if (from === 'km' && to === 'ft') {
+          return `${length * 3281} ${to}`;
+          
+        } else if (from === 'miles' && to === 'km') {
+          return `${length * 1.6} ${to}`;
+
+        } else if (from === 'miles' && to === 'ft') {
+          return `${length * 5280} ${to}`;
+
+        } else if (from === 'ft' && to === 'km') {
+          return `${length / 3281} ${to}`;
+
+        } else if (from === 'ft' && to === 'miles') {
+          return `${length / 5280} ${to}`;
+
+        // You can also do if (from === 'km' && to === 'km) { ... }
+        // if (from === to) is a trick you can use to save some code.
+        } else if (from === to) {
+          return `${length} ${to}`;
+        }
+      }
+    */
+
+    /*
+    // Mio
+    function convertLength2(length, from, to) {
+      if (from === 'miles') {
+        if (to === 'km') {
+          const result = (length * 1.6) / 1;
+          return `${result} ${to}`;
+        } else if (to === 'ft') {
+          const result = (length  * 5280) / 1;
+          return `${result} ${to}`; 
+        }
+      } else  if (from === 'km') {
+        if (to === 'miles') {
+          const result = (length * 1) / 1.6;
+          return `${result} ${to}`;
+        } else if (to === 'ft') {
+          const result = (length * 3281) / 1;
+          return `${result} ${to}`;
+        }
+      } else if (from === 'ft') {
+        if (to === 'miles') {
+          const result = (length * 1) / 5280;
+          return `${result} ${to}`;
+        } else if (to === 'km') {
+          const result = (length * 1) / 3281;
+          return `${result} ${to}`;
+        }
+      } else {
+        return from !== 'km' && from !== 'miles' && from !== 'ft' ? `Invalid unit: ${from}.` : to !== 'km' && to !== 'miles' && to !== 'ft' ? `Invalid unit: ${to}.` : '';
+      }
+    } 
+    */
+
+    
+    function convertLength2(length, from, to) {
+      // I like to put invalid checks at the top since it's a bit
+      // easier to see. Also, if something is invalid, we can skip
+      // the rest of the function.
+      if (from !== 'km' && from !== 'miles' && from !== 'ft') {
+        return `Invalid unit: ${from}`;
+      } else if (to !== 'km' && to !== 'miles' && to !== 'ft') {
+        return `Invalid unit: ${to}`;
+      }
+      
+      if (from === 'km' && to === 'miles') {
+        return `${length / 1.6} ${to}`;
+
+      } else if (from === 'km' && to === 'ft') {
+        return `${length * 3281} ${to}`;
+        
+      } else if (from === 'miles' && to === 'km') {
+        return `${length * 1.6} ${to}`;
+
+      } else if (from === 'miles' && to === 'ft') {
+        return `${length * 5280} ${to}`;
+
+      } else if (from === 'ft' && to === 'km') {
+        return `${length / 3281} ${to}`;
+
+      } else if (from === 'ft' && to === 'miles') {
+        return `${length / 5280} ${to}`;
+      } else if (from === to) {
+        return `${length} ${to}`;
+      }
+    }
+  
+    console.log(convertLength2(5, 'miles', 'km'));
+    console.log(convertLength2(5, 'miles', 'ft'));
+    console.log(convertLength2(5, 'km', 'ft'));
+
+    console.log(convertLength2(5, 'km', 'lbs'));
+
+
+  </script>
+</body>
+</html>

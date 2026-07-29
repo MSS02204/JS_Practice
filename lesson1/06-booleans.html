@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Booleans</title>
+  </head>
+
+  <body>
+    <script>
+      /*
+      console.log(typeof 'true');
+      console.log(typeof true)
+      false
+
+      console.log(3 < 5);
+      console.log(3 > 5);
+
+      console.log(5 == '5.00'); //imprime true porque el operador == compara los valores sin importar el tipo de dato
+      console.log(5 === '5.00'); //imprime false porque el operador === compara los valores y el tipo de dato
+
+      console.log(3 > 5 - 5); //imprime false porque 3 no es mayor que 0
+
+      if (false) {
+        console.log('hello');
+      } else {
+        console.log('else');
+      }
+
+      const age = 15;
+
+      if (age >= 16) {
+         console.log('You can drive');
+         console.log('Congrats');
+      } else if (age >= 14) {
+          console.log('Almost there!');
+      } else {
+        console.log('You can not drive');
+      }
+      */
+
+      // console.log(true && true); //imprime true porque ambos son verdaderos
+
+      // console.log(true && false); //imprime false porque uno de los dos es falso
+
+      // console.log(0.2 >= 0 && 0.2 < 1 / 3);
+
+      // console.log(true || false); //imprime true porque uno de los dos es verdadero
+
+      // console.log(!true); //imprime false porque el operador ! niega el valor booleano
+      // console.log(!false); //imprime true porque el operador ! niega el valor booleano
+
+
+      /*
+
+      if(0) {
+        console.log('truthy');
+      }
+
+      const cartQuantity = 5;
+
+      //if (cartQuantity > 0) { otra forma de ponerlo es asi:
+      if (cartQuantity) { //esto es valor truthy, es decir, que si cartQuantity es mayor a 0, entonces es verdadero
+        console.log('cart has products');  
+      }
+
+      console.log(!0); //imprime true porque el operador ! niega el valor booleano
+
+
+      console.log('text' / 5); //imprime NaN porque no se puede dividir un string entre un número
+      console.log('text' / 5 === NaN); //imprime false porque NaN no es igual a NaN, aunque ambos sean NaN
+      console.log(isNaN('text' / 5)); //imprime true porque isNaN() es una función que devuelve true si el valor es NaN, y false si no lo es
+
+      let variable1;
+      console.log(variable1); //imprime undefined porque variable1 no tiene un valor asignado
+      console.log(typeof variable1); //imprime undefined porque variable1 no tiene un valor asignado
+      console.log(variable1 === undefined); //imprime true porque variable1 es undefined
+
+      const v1 = undefined; 
+      console.log(v1); 
+
+      */
+
+      // TERNARY OPERATOR ?:
+      const result = true ? 'truthy' : 'falsy';
+      console.log(result); //imprime 'truthy' porque el operador ternario evalua la condición y si es verdadera, devuelve el primer valor, y si es falsa, devuelve el segundo valor
+
+      const result2 = 0 ? 'truthy' : 'falsy';
+      console.log(result2); //imprime 'falsy' porque el operador ternario evalua la condición y si es verdadera, devuelve el primer valor, y si es falsa, devuelve el segundo valor
+
+      // GUARD OPERATOR &&
+      false && console.log('hello');
+      true && console.log('hello');
+
+      const message = false && 'hello';
+      console.log(message); //imprime false porque el operador && evalua la condición y si es verdadera, devuelve el segundo valor, y si es falsa, devuelve el primer valor
+
+      const message2 = 5 && 'hello';
+      console.log(message2); //imprime 'hello' porque el operador && evalua la condición y si es verdadera, devuelve el segundo valor, y si es falsa, devuelve el primer valor
+
+      // DEFAULT OPERATOR ||
+      const currency = 'EUR' || 'USD';
+      console.log(currency); //imprime 'EUR' porque el operador || evalua la condición y si es verdadera, devuelve el primer valor, y si es falsa, devuelve el segundo valor
+
+      const currency2 = undefined || 'USD';
+      console.log(currency2); //imprime 'USD' porque el operador || evalua la condición y si es verdadera, devuelve el primer valor, y si es falsa, devuelve el segundo valor
+
+
+    </script>
+  </body>
+</html>
+
+

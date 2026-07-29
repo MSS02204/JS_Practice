@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cart Quantity</title>
+  </head>
+
+  <body>
+    <p>
+      Cart Quantity
+    </p>
+    <button onclick="
+      console.log(`Cart Quantity: ${cartQuantity}`);
+    ">Show Quantity</button>
+
+    <button onclick="
+      updateCartQuantity(1);
+    ">Add to Cart</button>
+
+    <button onclick="
+      updateCartQuantity(2);
+    ">+2</button>
+    
+    <button onclick="
+      updateCartQuantity(3);
+    ">+3</button>
+
+    <button onclick="
+      updateCartQuantity(4);
+    ">+4</button>
+
+    <button onclick="
+      updateCartQuantity(5);
+    ">+5</button>
+
+    <button onclick="
+      updateCartQuantity(-1);
+    ">Remove from Cart</button>
+
+    <button onclick="
+      updateCartQuantity(-2);
+    ">-2</button>
+
+    <button onclick="
+      updateCartQuantity(-3);
+    ">-3</button>
+
+    <button onclick="
+      updateCartQuantity(0);
+    ">Reset Cart</button>
+
+    <script>
+      let cartQuantity = 0;
+      const cartMaxQuantity = 10;
+      const cartMinQuantity = 0;
+      /* 
+        // el que realice
+        function updateCartQuantity(quantity) {
+          if (quantity > 0 && (cartQuantity + quantity > cartMaxQuantity)) {
+            alert('The cart is full');
+          } else if (quantity < 0 && (cartQuantity - quantity < cartMinQuantity)) {
+            alert('Not enough items in the cart');
+          } else if (quantity === 0) {
+            cartQuantity = 0;
+            console.log(`Cart was reset.`);
+          } else if (quantity === 1){
+            cartQuantity++;
+          } else if (quantity === 2) {
+            cartQuantity += 2;
+          } else if (quantity === 3) {
+            cartQuantity += 3;
+          } else if (quantity === 4) {
+            cartQuantity += 4;
+          } else if (quantity === 5) {
+            cartQuantity += 5;
+          } else if (quantity === -1) {
+            cartQuantity--;
+          } else if (quantity === -2) {
+            cartQuantity -= 2;
+          } else if (quantity === -3) {
+            cartQuantity -= 3;
+          } 
+          
+          console.log(`Cart Quantity: ${cartQuantity}`);
+        }
+      */
+     
+      /*
+        // 7k
+        function updateCartQuantity(change) {
+          if(cartQuantity + change > cartMaxQuantity) {
+            alert('The cart is full');
+          } else if (cartQuantity + change < cartMinQuantity) { //cuando el change sea -2 igual se va a restar ya que + - da -, asi que no importa poner la condicion + 
+            alert('Not enough items in the cart');
+          } else if (change === 0) {
+            cartQuantity = 0;
+            console.log(`Cart was reset.`); 
+          } else {
+            cartQuantity += change;
+          }
+          console.log(`Cart Quantity: ${cartQuantity}`);
+        }
+     */
+
+    function updateCartQuantity(change) {
+      // 7l 
+      if(cartQuantity + change > cartMaxQuantity) {
+        alert('The cart is full');
+        return;
+      } 
+      
+      if (cartQuantity + change < cartMinQuantity) { 
+        alert('Not enough items in the cart');
+        return; 
+      } 
+      
+      if (change === 0) {
+        cartQuantity = 0;
+        console.log(`Cart was reset.`); 
+      } else {
+        cartQuantity += change;
+      }
+      console.log(`Cart Quantity: ${cartQuantity}`);
+    }
+
+    </script>
+  </body>
+</html>
+
+

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Exercise</title>
+</head>
+<body>
+  <script>
+    const product = {
+      name: 'basketball',
+      price: 2095
+    };
+
+    console.log(product);
+
+    product.price += 500;
+    console.log(product); 
+
+    product['delivery-time'] = '3 days';
+    console.log(product);
+
+    const product2 = {
+      name: 't-shirt',
+      price: 70
+    };
+
+    console.log(product2);
+
+    /*
+      // Mio
+      function comparePrice(product1, product2) {
+        if (product1.price > product2.price) {
+          const product = product2;
+          return product;
+        } else if (product1.price < product2.price) {
+          const product = product1;
+          return product;
+        }
+      }
+
+      console.log(comparePrice(product, product2));
+    */ 
+
+    const product3 = {
+      name: 'socks',
+      price: 20
+    };
+    
+    // Mas corto
+    function comparePrice(product1, product2) {
+      if (product1.price < product2.price) {
+        return product1;
+      } else {
+        return product2;
+      }
+    } 
+
+    console.log(comparePrice(product, product2));
+    console.log(comparePrice(product2, product3));
+    console.log(comparePrice(product, product3));
+
+    function isSameProduct(product1, product2) {
+      const { name, price} = product1;
+      const { name: name2, price: price2 } = product2;
+      
+      if(name === name2 && price === price2) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+
+    console.log(isSameProduct(product, product2));
+    console.log(isSameProduct(product2, product3));
+    console.log(isSameProduct(product, product3));
+
+    /*
+    function isSameProduct(product1, product2) {
+      if(product1.name === product2.name && product1.price === product2.price) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+
+    // Here is an alternative solution that uses less code.
+    function isSameProduct(product1, product2) {
+      return (product1.name === product2.name && product1.price === product2.price);
+    }
+
+    const product1 = {
+      name: 'basketball',
+      price: 2095
+    };
+
+    const product2 = {
+      name: 'socks',
+      price:1090
+    };
+
+    const product3 = {
+      name: 'basketball',
+      price: 2095
+    };
+
+    console.log(isSameProduct(product1, product2));
+    console.log(isSameProduct(product1, product3));
+    */
+
+    const message = 'Good Morning';
+    console.log(message);
+    console.log(message.toLowerCase());
+
+    console.log('Good Morning'.toLowerCase());
+    console.log('TESTING'.toLowerCase());
+
+    const message2 = 'test';
+    console.log(message2.repeat(2)); // imprime testtest
+
+    console.log('hello'.repeat(2)); // imprime hellohello
+    console.log('test'.repeat(3)); // imprime testtesttest
+
+  </script>
+
+</body>
+</html>

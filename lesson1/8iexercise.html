@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 Exercise</title>
+</head>
+<body>
+  
+  <button onclick="
+    playGame('heads');
+  ">heads</button>
+  
+  <button onclick="
+    playGame('tails');
+  ">tails</button>
+
+  <script>
+    // We can use const here since score is a reference
+    // so we can modify it even if it uses const.
+    const score = JSON.parse(localStorage.getItem('score')) || {
+      wins: 0, 
+      losses: 0
+    }
+
+    // mio mejorado
+    function playGame(guess) {
+      const randomNumber = Math.random();
+      const result = randomNumber < 0.5 ? 'heads' : 'tails';
+    
+      console.log(`My guess: ${guess}`);
+      console.log(randomNumber);
+      console.log(`Result: ${result}`);
+      console.log(guess === result ? 'You win!' : 'You lose!');
+
+      if(guess === result) {
+        score.wins++;
+      } else {
+        score.losses++;
+      }
+
+      localStorage.setItem('score', JSON.stringify(score));
+      
+      console.log(`wins: ${score.wins}, losses: ${score.losses}`);
+      
+
+
+    }
+
+    
+
+
+    /*
+    // mio
+      let myGuess = '';
+      const randomNumber = Math.random();
+      const result = randomNumber < 0.5 ? 'heads' : 'tails';
+
+      function playGame(guess) {
+        myGuess = guess;
+        console.log(`My guess: ${myGuess}`);
+        console.log(randomNumber);
+        console.log(result);
+        console.log(myGuess === result ? 'You win!' : 'You lose!');
+      }
+    */
+
+    // teacher mas corto
+    // function playGame(guess) {
+    //   const randomNumber = Math.random();
+    //   const result = randomNumber < 0.5 ? 'heads' : 'tails';
+
+    //   console.log(guess === result ? 'You win!' : 'You lose!');
+    // }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cart Quantity</title>
+  </head>
+
+  <body>
+    <p>
+      Cart Quantity
+    </p>
+    <button onclick="
+      console.log(`Cart Quantity: ${cartQuantity}`);
+    ">Show Quantity</button>
+
+    <button onclick="
+      //cartQuantity = cartQuantity + 1;
+      //cartQuantity += 1;
+      if (cartQuantity + 1 > cartMaxQuantity) {
+        alert('The cart is full');
+      } else {
+        cartQuantity++;
+        console.log(`Cart Quantity: ${cartQuantity}`);
+      }
+    ">Add to Cart</button>
+
+    <button onclick="
+      //cartQuantity = cartQuantity + 2;
+      if (cartQuantity + 2 > cartMaxQuantity) {
+        alert('The cart is full');
+      } else {
+        cartQuantity += 2;
+        console.log(`Cart Quantity: ${cartQuantity}`);
+      }
+    ">+2</button>
+    
+    <button onclick="
+      //cartQuantity = cartQuantity + 3; 
+      if (cartQuantity + 3 > cartMaxQuantity) {
+        alert('The cart is full');
+      } else {
+        cartQuantity += 3;
+        console.log(`Cart Quantity: ${cartQuantity}`);
+      }
+    ">+3</button>
+
+    <button onclick="
+      //cartQuantity = cartQuantity + 4;
+      if (cartQuantity + 4 > cartMaxQuantity) {
+        alert('The cart is full');
+      } else {
+        cartQuantity += 4;
+        console.log(`Cart Quantity: ${cartQuantity}`);
+      }
+    ">+4</button>
+
+    <button onclick="
+      if (cartQuantity + 5 > cartMaxQuantity) {
+        alert('The cart is full');
+      } else {
+        cartQuantity += 5;
+        console.log(`Cart Quantity: ${cartQuantity}`);
+      }
+    ">+5</button>
+
+    <button onclick="
+      //cartQuantity -= 1;
+      if (cartQuantity - 1 < cartMinQuantity) {
+        alert('Not enough items in the cart');
+      } else {
+        cartQuantity--;
+        console.log(`CartQuantity: ${cartQuantity}`);
+      }
+    ">Remove from Cart</button>
+
+    <button onclick="
+      if (cartQuantity - 2 < cartMinQuantity) {
+        alert('Not enough items in the cart');
+      } else {
+        cartQuantity -= 2;
+        console.log(`CartQuantity: ${cartQuantity}`);
+      }
+    ">-2</button>
+
+    <button onclick="
+      if (cartQuantity - 3 < cartMinQuantity) {
+        alert('Not enough items in the cart');
+      } else {
+        cartQuantity -= 3;
+        console.log(`CartQuantity: ${cartQuantity}`);
+      }
+    ">-3</button>
+
+    <button onclick="
+      cartQuantity = 0;
+      console.log(`Cart was reset.`);
+      console.log(`Cart Quantity: ${cartQuantity}`);
+    ">Reset Cart</button>
+
+    <script>
+      let cartQuantity = 0;
+      const cartMaxQuantity = 10;
+      const cartMinQuantity = 0;
+
+    </script>
+  </body>
+</html>
+
+
