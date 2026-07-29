@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos JavaScript</title>
+</head>
+<body>
+    <h1>Fundamentos JavaScript </h1>
+
+    <script>
+        // TEMAS VAR Y LET
+        var hola = "Hola Mundo"; // variable de ambito global. No vuelvan a usar var porque es una mala practica
+        // cuando las lineas de codigo van aumentando en tus archivos, y la logica se vuelve mas compleja, 
+        // por ahi utilizar variables globales puede meterte en problemas de reasignación de valores. 
+        let hello = "Hello World"; // variable de ambito de bloque
+        console.log(hola);
+        console.log(hello);
+        // Objeto window representa el objeto que mapea toda la ventana del navegador para JS
+        console.log(window);
+        // Todas las variables que uno declara con var, se convierten en propiedades del objeto window
+        console.log(window.hola);
+        console.log(window.hello) // undefined porque hello no es una propiedad del objeto window,
+        // ya que let solo permite que la variable exista en el bloque que ha sido definido
+        // Ambito de bloque
+        // if() {
+        //     var a = 3;
+        // }
+        // Esto es un bloque (comentario de una linea)
+        /*
+            Esto es un comentario
+            de varias lineas    
+        */
+        console.log("***************VAR*******************")
+        var musica = "Rock";
+        console.log("Variable música antes del Bloque", musica);
+        {
+            var musica = "Pop"; // Reasignación de la variable global musica
+            console.log("Variable música dentro del Bloque", musica);
+            // Al tener el bloque de {} es como estar en otro scope, en otro bloque de variables, 
+            // entonces te permite la redeclaración de la variable musica sin problema
+        }
+        // 
+        console.log("Variable música después del Bloque", musica); // este es el concepto de la elevación de variables (hoisting)
+        // Aqui JS hace esto ya que como volvi a declarar una variable música aqui y los scopes o los alcances, los ambitos de
+        // variables son o por funciones o por el documento globalmente, entonces JS es subir el valor del var antes de que 
+        // comience el bloque, entonces la variable musica globalmente ahora tiene el valor "Pop"
+        // var no respeta los scopes de bloque {} 
+        // ES MALA PRACTICA USAR VAR EN JS COMO EN NODE.JS (LADO DEL SERVIDOR)
+        // EL GLOBAL DE JS ES WINDOW Y EL DE NODE.JS ES GLOBAL, Y AHI TAMBIEN SE GUARDA EN PROPIEDADES LAS VARIABLES QUE ASIGNES CON VAR (LOS DE LET NO)
+
+
+        // AHORA CON LET
+        console.log("*****************LET*******************")
+        let musica2 = "Rock";
+        console.log("Variable música antes del Bloque", musica2);
+        {
+            let musica2 = "Pop"; 
+            console.log("Variable música dentro del Bloque", musica2);
+            
+        }
+        // 
+        console.log("Variable música después del Bloque", musica2); 
+
+
+
+
+
+        // TEMAS CONST
+        let a1;
+        const PI = 3.1416; // Se usa para variables que no vayan a cambiar su valor durante el flujo de la aplicación
+        // const Nueve; // No puedes inicializar constantes sin valor, te da error. Con let y var si se puede
+
+        //PI = 3.15; // No puedes reasignar el valor de una constante, te da error
+        // Se usa const para valores que no van a cambiar su valor durante el flujo de mi programa
+        console.log(PI)
+
+        // {} OBJETOS [] ARRAYS FUNCIONES
+        // Un objeto es una colección de atributos y valores
+        const objeto = {
+            nombre: "John", 
+            edad: 35
+        }
+
+        // Un arreglo es una colección de datos, variables que almacena varios valores
+        const colores = ["blanco", "negro", "azul"];
+        console.log(objeto)
+        console.log(colores)
+
+        objeto.correo = "johnmircha@gmail.com" // Agregar una nueva propiedad al objeto
+        colores.push("anaranjado") // Agregar un nuevo valor al arreglo
+
+        console.log(objeto)
+        console.log(colores)
+
+        a1 = "kenai"
+        console.log(a1)
+
+        // los objetos y los arreglos son compuestos, es decir, que se accede a la referencia en memoria
+        // de ese valor, no se ACCEDE A SU VALOR DIRECTAMENTE( Eso son los primitivos)
+        // los objetos y los arreglos son mutables, aunque esten declarados con const
+        // el const lo toma como un objeto por eso no produce errores por más que se aumente las propiedades 
+        // del objeto, ya que esa variable sigue siendo un objeto, eso no cambia, y lo mismo pasa con los arreglos. 
+
+
+        // Si la variable de tu programa va a cambiar su valor, usa let. Si pasa de String a Objeto, a Number y luego a Array entonces usa let.
+        // Si la variable de tu programa no va a cambiar su valor, usa const. Siempre sera objeto o siempre sera Array o siempre sera String usa const
+    
+
+
+
+
+        // CADENAS DE TEXTO aka STRINGS
+        let nombre = "Jon";
+        let apellido = "Mircha";
+        let saludo = new String("Hola Mundo"); // Forma de crear un String como objeto, constructo de la cadena de texto
+        let lorem = "     Lorem ipsum, dolor sit amet, consectetur adipiscing elit.     "
+        
+        console.log(nombre, apellido, saludo);
+        console.log(
+            nombre.length,
+            apellido.length, 
+            saludo.length,
+            nombre.toUpperCase(), // es un metodo, una accion que hace el objeto cadena, entonces por eso va con () 
+            apellido.toLowerCase(),
+            lorem.includes("amet"),
+            lorem.includes("jon"),
+            lorem, 
+            lorem.trim(), // elimina los espacios en blanco al inicio y al final de la cadena de texto
+            lorem.split(" "), // convierte la cadena de texto en un arreglo, separando por espacios
+            lorem.split(","), // convierte la cadena de texto en un arreglo, separando por comas
+        );
+
+        // Las PROPIEDADES son caracteristicas o atributos 
+        // Los METODOS son acciones o funciones que me permiten ejecutar algo con la variable o tipo de datos que este trabajando.
+
+
+
+
+
+        // TEMPLATE STRINGS
+        let nombre1 = "Jon";
+        let apellido1 = "Mircha";
+        // Concatenación: Unir una cadena de texto con una variable que generalmente es de tipo cadena
+        let saludo1 =  "Hola mi nombre es " + nombre1 + " " + apellido1 + ".";
+        console.log(saludo1);
+
+        // Interpolación de variables (meter entre una cadena de texto el valor dinamicamente de una variable)
+        // Template String (Plantillas de Texto) ` `
+        let saludo2 = `Hola mi nombre es ${nombre1} ${apellido1}.`; // Usando las comillas invertidas ``
+        console.log(saludo2);
+
+        // Los saltos de lineas no se permite en una cadena de texto
+        let ul = "<ul><li>Primavera</li><li>Verano</li><li>Otoño</li><li>Invierno</li></ul>"
+        console.log(ul);
+
+        // Con las template strings si se permite hacer saltos de linea
+        let ul2 = ` 
+        <ul>
+            <li>Primavera</li>
+            <li>Verano</li>
+            <li>Otoño</li>
+            <li>Invierno</li>
+        </ul>` // Con template strings puedo hacer saltos de linea sin problemas
+        console.log(ul2);
+
+
+        // Otra forma de hacer una lista con template strings y concatenación, pero no es cómoda.
+        let ul3 = "<ul>";
+        ul3 += "<li>Primavera</li>";
+        ul3 += "<li>Verano</li>";
+        ul3 += "<li>Otoño</li>";
+        ul3 += "<li>Invierno</li>";
+        ul3 += "</ul>";
+        console.log(ul3);
+
+
+
+
+        // Numbers
+        let a = 2;
+        let b = new Number(1) // Forma de crear un Number como objeto, constructor del tipo de dato numérico
+        let c = 7.19
+        let d = "5.6" // String que contiene un numero decimal
+
+        console.log(a, b)
+        console.log(c.toFixed(1)) // toFixed es un metodo que me permite definir el numero de decimales que quiero mostrar
+        console.log(c.toFixed(5)) // toFixed es un metodo que me permite definir el numero de decimales que quiero mostrar
+        console.log(parseInt(c)) // parseInt convierte un numero decimal a entero
+        console.log(parseFloat(c)) // parseFloat convierte un numero a decimal (si ya es decimal no hace nada)
+        console.log(typeof c, typeof d)
+        console.log(a + b) // Suma de numeros
+        console.log(c + d) // Concatenación de String + Number da como resultado una cadena de texto. Imprime 7.195.6
+        console.log(c + parseInt(d)) // Suma de Number + String convertido a entero. Imprime 12.190000000000001
+        // eso es porque JS no tiene tantos tipos de datos númericos como otros lenguajes de programación y 
+        // porque maneja los numeros en base binaria y a veces da esos errores de precisión con los decimales
+        console.log(c + Number.parseInt(d)) // parseInt es un método del constructor Number
+        console.log(c + parseFloat(d)); // parseInt es un método del constructor Number
+        
+
+
+
+
+        // Booleanos
+        let verdadero = true;
+        let falso = false;
+        let v = Boolean(true); // Forma de crear un Boolean como objeto, constructor del tipo de dato booleano
+        let f = Boolean(false);
+
+        console.log(verdadero, falso, v, f);
+        console.log(typeof verdadero, typeof falso, typeof v, typeof f);
+        console.log(Boolean(0)); // false, porque 0 es un valor falsy
+        console.log(Boolean(-7)); // true, cualquier numero diferente de 0 es truthy
+        console.log(Boolean("")); // false, cadena vacia es un valor falsy
+        console.log(Boolean(" ")); // true, cadena con espacio es truthy
+        console.log(Boolean("Hola")); // true, cadena con texto es truthy
+        // un true, objeto vacio, arreglo vacio, numero entero o decimal positivo o negativo, texto, 
+        // una fecha (new Date()) e infinito positivo o negativo son valores truthy
+        
+        // un false, null, undefined, 0, NaN (Not a Number), cadena vacia "", espacio ' ' o (document.all() [1] son valores falsy
+
+
+
+
+
+        // Tanto null como undefined representan la ausencia de valor
+        // pero mientras undefined es una variable que no ha sido inicializada o definida
+        let indefinida;
+        console.log(indefinida); // Imprime undefined
+        // null es un valor asignado a una variable para representar que no tiene valor
+        let nulo = null;
+        console.log(nulo); // Imprime null
+        // null es un valor vacio intencionalmente asfignado por el programador
+        // undefined es un valor vacio asignado por JS cuando una variable no ha sido inicializada
+
+
+        // NaN - Not a Number. Representa un valor numerico inválido
+        let noEsUnNumero = "hola" * 3.7; // Operación inválida da como resultado NaN
+        console.log(noEsUnNumero); // Imprime NaN
+
+
+
+// lowerCamelCase: Usar en un primitivo, funciones, instancias y objeto 
+// UpperCamelCase usar en clases
+// UPPER_CASE usar en constantes (const UNA_CONSTANTE)
+// snake_case: usar 
+// archivos
+
+
+
+
+
+        // FUNCIONES: En JS son ciudadanos de primera clase (first-class citizens)
+        // es decir, que las funciones son muy poderosas en JS, porque tu las puedes 
+        // asignar como valor puedes retornar otra función incluso dentro de la función
+        
+        /* Una función es un bloque de código, autocontenido, que se puede definir una vez y 
+        ejecutar en cualquier momento. Opcionalmente, una función puede aceptar parámetros 
+        y devolver un valor. 
+        
+        Las funciones en JavaScript son objetos, un tipo especial de objeto que puede ser invocado o llamado:
+
+        Se dice que las funciones son ciudadanos de primera clase (first-class citizens) en JavaScript porque pueden 
+        asignarse a un valor, y pueden pasarse como argumentos y usarse como un valor de retorno. 
+        */
+
+
+        function estoEsUnaFuncion() {
+            console.log("Uno");
+            console.log("Dos");
+            console.log("Tres");
+        }
+
+        // invocación de funcion
+        // estoEsUnaFuncion(); // Llamada o invocación de la función
+        // estoEsUnaFuncion(); // Llamada o invocación de la función
+        // estoEsUnaFuncion(); // Llamada o invocación de la función
+        // estoEsUnaFuncion(); // Llamada o invocación de la función
+
+        console.log("**************************");
+        function unaFuncionQueDevuelveValor() {
+            console.log("Uno");
+            return 19; // return devuelve un valor desde la función
+            // ya no imprime lo que esta despues del primer return
+            console.log("Dos");
+            console.log("Tres");
+            return "La función ha retornado una Cadena de texto"; // return devuelve un valor desde la función
+        }
+
+        let valorDeFuncion = unaFuncionQueDevuelveValor(); // Asignación del valor retornado por la función a una variable
+        console.log(valorDeFuncion); // Imprime el valor retornado por la función
+
+
+        // le puedes agregar valores por defecto a los parámetros de una función
+        function saludar(nombre ="Desconocido", edad = 0) {
+            console.log(`Hola mi nombre es ${nombre} y tengo ${edad} años.`);
+        }
+
+        saludar("kEnAi", 7);
+        saludar();
+    
+        // Lo primero que ordena JS son variables y funciones antes de ejecutar cualquier código
+        funcionDeclarada();
+        // Funciones declaradas VS funciones expresadas
+        function funcionDeclarada() {
+            console.log("Esto es una función declarada, puede invocarse en cualquier parte de nuestro código, incluso antes de que la función sea declarada");
+        }
+        funcionDeclarada();
+
+
+
+        // funcionExpresada(); // ERROR: No se puede invocar una función expresada antes de su definición
+        // se acostumbra para crear funciones expresadas usar const y no let
+        // función anónima, que no tiene nombre
+        const funcionExpresada = function () { // aqui ya no es 
+            console.log("Esto es un función expresada, es decir una fución que se le ha asignado como valor a una variable, si invocamos está función antes de su definición JS nos dirá 'Cannot access 'funcionExpresada' before initialization'")
+        }
+
+        funcionExpresada()
+
+        // Ordenamiento de código en JS
+        // 1. Importación de módulos
+        // 2. Declaración de variables
+        // 3. Declaración de funciones
+        // 4. Ejecución de código
+
+        // A nivel de buenas practicas, que tu declares tus funciones de manera expresada
+        // hace que se evite errores de compilacion por tener mal acomodado tu código
+
+
+
+
+        // Arreglos  (coleccion de elementos)
+        // Array es un objeto que define un arreglo en JS
+        const a2 = [];
+        const b2 = [1, true, "Hola", ["A", "B", "C", [1, 2, 3]]];
+        console.log(a2); // Imprime []
+        console.log(b2); // Imprime [1, true, "Hola", ["A", "B", "C", [1, 2, 3]]]
+        console.log(b2.length); // Propiedad length(tamaño) del arreglo. Imprime 4
+        // Es una propiedad porque es una variable que arroja el número de elementos que tenia el arreglo
+        console.log(b2[2]); // Imprime Hola
+        console.log(b2[0]); // Imprime 1
+        console.log(b2[3]); // Imprime ["A", "B", "C", [1, 2, 3]] 
+        console.log(b2[3][2]); // Acceder al elemento "C" del arreglo anidado. Imprime C
+        console.log(b2[3][3][0]); // Acceder al elemento 1 del segundo arreglo anidado. Imprime 1
+
+        // of() es un método estático del objeto Array que crea un nuevo arreglo a partir de los argumentos proporcionados
+        const c2 = Array.of("X", "Y", "Z", 9, 8, 7 ); // Forma de crear un arreglo usando el constructor Array
+        console.log(c2); // Imprime ["X", "Y", "Z", 9, 8, 7 ]
+        // fill() es un método del objeto Array que llena todos los elementos de un arreglo con un valor estático
+        const d2 = Array(100).fill(false); // Crear un arreglo de 100 elementos inicializados en false
+        console.log(d2); // Imprime [false, false, false, ..., false] (100 veces)
+
+        // ya no se usa para definir arreglos(es una forma antigua), no esta mal, pero ya no se trabaja asi
+        const e = new Array();
+        console.log(e); // Imprime []
+
+        const f2 = new Array(1, 2, 3, true, false);
+        console.log(f2); // Imprime [1, 2, 3, true, false]
+
+        const colores1 = ["Rojo", "Verde", "Azul"];
+        console.log(colores1); // Imprime ["Rojo", "Verde", "Azul"]
+        
+        colores1.push("Negro"); // Agregar un nuevo color al final del arreglo. Imprime ["Rojo", "Verde", "Azul", "Negro"] 
+        console.log(colores1);
+
+        colores1.pop(); // Elimina el último color del arreglo. Imprime ["Rojo", "Verde", "Azul"]
+        console.log(colores1);
+
+        colores1.forEach(function(element, index) {
+            console.log(`<li id="${index}">${element}</li>`); // este li necesitan tener una referencia de id unica
+        });
+
+
+
+
+        // Objetos (colección de propiedades y valores)
+        // Se dice que en JS todo es un objeto
+        // ya no se usa
+        let a3 = new String("Hola") // Forma de crear un String como objeto, constructor de la cadena de texto
+        console.log(a3) // Imprime [String: 'Hola']
+
+        // es preferible usar const para objetos
+        // con const evito que otro objeto ocupe la referencia que en memoria tiene mi objeto
+        const b3 = {}
+        console.log(b3) // Imprime {}
+
+        // no es recomendable, ya casi nadie usa así
+        const c3 = new Object();
+        console.log(c3) // Imprime {}
+        // Un objeto es un valor de llaves, valores. Una coleccion de pares llave valor
+        // un objeto tiene como propiedad, valor cualquier tipo de llave, incluso una funcion
+        const jon = {
+            nombre: "Jon", 
+            apellido: "Mircha",
+            edad: 35,
+            pasatiempos: ["Correr", "Hacer ejercicio", "Dar clases"],
+            soltero: false,
+            contacto: { // objeto anidado
+                email: "jonmircha@gmail.com",
+                twitter: "@jonmircha",
+                movil: "555-1234-567"
+            },
+            saludar: function() { // metodo del objeto
+                console.log(`Hola :)`); 
+                // this hace referencia al objeto actual
+            }, decirMiNombre: function() {
+                // this es el contexto en el que nos encontramos, aqui this hace referencia al mismo objeto jon 
+                console.log(`Hola, mi nombre es ${this.nombre} ${this.apellido} y tengo ${this.edad} años y me puedes seguir como ${this.contacto.twitter} en twitter.`);
+            }
+            // NUEVA FORMA DE DEFINIR UNA FUNCIÓN A PARTIR DE ES6
+            //,despedirse() {
+            //    console.log(`Adiós, fue un placer conocerte.`);
+            //}
+        }
+
+        console.log(jon) // Imprime todo el objeto jon
+        console.log(jon["nombre"]) // Imprime Jon
+        console.log(jon["apellido"]) // Imprime Mircha
+        // la forma más acertada de acceder a las propiedades(atributos) de un objeto es con el punto .
+        console.log(jon.nombre) // Imprime Jon
+        console.log(jon.apellido) // Imprime Mircha
+        // saludar es un método del objeto jon, no un atributo o propiedad
+        /* DENTRO DE UN OBJETO A LAS VARIABLES SE LE VAN A LLAMAR ATRIBUTOS/PROPIEDADES
+         Y A LAS FUNCIONES SE LES LLAMA MÉTODOS */
+        // Cuando hablan de un método es porque dentro de una variable tiene guardada un tipo de objeto y  
+        // van a invocar una funcion que internamente tiene ese objeto
+        // forEach() es un método de los arreglos, porque es una función internamente del objeto array
+        // Array es un objeto que define un arreglo en JS
+
+        // las funciones tienen (), los atributos o propiedades no tienen ()
+        console.log(jon.edad) // Imprime 35
+        console.log(jon.soltero) // Imprime false
+        console.log(jon.pasatiempos) // Imprime ["Correr", "Hacer ejercicio", "Dar clases"]
+        console.log(jon.pasatiempos[1]) // Imprime Hacer ejercicio
+        console.log(jon.contacto) // Imprime {email: "jonmircha@gmail.com", twitter: "@jonmircha", movil: "555-1234-567"}
+        console.log(jon.contacto.twitter) // Imprime @jonmircha
+        jon.saludar(); // Invocación del método saludar del objeto jon. Imprime Hola, mi nombre es Jon Mircha
+        jon.decirMiNombre(); // Invocación del método decirMiNombre del objeto jon. Imprime Hola, mi nombre es Jon Mircha y tengo 35 años.
+
+        console.log(Object.keys(jon)) // Imprime un arreglo con las llaves del objeto jon
+        console.log(Object.values(jon)) // Imprime un arreglo con los valores del objeto jon
+        console.log(jon.hasOwnProperty("nombre")) // Imprime true, porque el objeto jon tiene la propiedad nombre
+        console.log(jon.hasOwnProperty("nacimiento")) // Imprime false, porque el objeto jon no tiene la propiedad nacimiento
+
+
+
+
+
+        // Operadores
+        // ARITMÉTICOS: + - * / % ()
+        // lo que se ejecuta de izquierda a derecha, la regla de prioridad de operadores
+        let a4= 5 + (5 - 10) * 3 // sale -10
+        let division = 5 / 2; // 2.5 division entera
+        let modulo = 5 % 2; // 1, el modulo devuelve el residuo de la division
+        console.log(a4);
+        console.log(division);
+        console.log(modulo);
+
+    
+
+        // RELACIONALES
+        // >, <, >=, <=, ==(igual igual), ===(triple igual), !=(diferente de), !==(super diferente de)
+        console.log(8 > 9); // false
+        console.log(9 > 8); // true
+        console.log(8 >= 9); // false
+        console.log(9 >= 8); // true
+        console.log(7 < 7); // false
+        console.log(7 <= 7); // true
+        /*
+        = un igual es asignación de variables
+        == dos iguales es comparación de valores (no compara tipos de datos) (mala practica)
+        === tres iguales es comparación de tipo de dato y de valor (la buena practica dice que siempre uses ===)
+        */
+
+        console.log(7 == 7); // true
+        console.log("7" == 7); // true, porque convierte el string a number 
+        console.log(0 == false); // true, porque convierte false a 0
+
+        console.log(7 === 7); // true
+        console.log("7" === 7); // false, porque no son del mismo tipo de dato (string y number)
+        console.log(0 === false); // false, porque no son del mismo tipo de dato (number y boolean)
+
+
+
+        // INCREMENTO DECREMENTO
+        let i = 2
+        //console.log(i++) // Imprime 2, pero luego i vale 3, porque el incremento es después de la impresión
+        //console.log(++i) // i vale 3, luego imprime 3 porque el incremento es antes de la impresión
+        //i = i + 2; 
+        // i += 3; 
+        // i /= 3;
+        // i *= 3;
+        // console.log(i); // 6
+        // 1. Operador unario (incremento o decremento en 1)
+        i ++; // incremento en 1 (recomendacion USAR ESTA FORMA)
+        i--;  // decremento en 1 (recomendacion USAR ESTA FORMA)
+        ++i; // incremento en 1 (otra forma, pero ten cuidado, porque puede dar errores de lógica por el incremento antes de la impresion)
+        --i; // decremento en 1 (otra forma, pero ten cuidado, porque puede dar errores de lógica por el decremento antes de la impresion)
+        console.log(i); // 3
+
+
+        console.log("**Operadores Lógicos**");
+        /* LÓGICOS
+        ! - Not: Niega, es decir lo que es verdadero lo vuelve falso y vicerversa
+        || - Or: Cuando tengo 2 o más condiciones, con que una se cumpla, es decir es verdadera, el OR será verdadero.
+        && - And: Cunado tengo 2 o más condiciones, todas tienen que ser verdaderas para que el AND se valide.
+        */
+        console.log(true); // true
+        console.log(!true); // false
+        console.log(false); // false
+        console.log(!false); // true
+        console.log((9 === "9") || ("9" === 9)); // false, porque ninguna condición es verdadera
+        console.log((9 === 9) || ("9" === 9)); // true, porque la primera condición es verdadera
+        console.log((9 === 9) && ("9" === 9)); // false, porque la segunda condición es falsa
+        console.log((9 === 9) && ("9" === "9")); // true, porque ambas condiciones son verdaderas
+
+
+
+
+    
+    // CONDICIONALES
+    // IF - ELSE
+    let edad = 9;
+    if(edad > 17){
+        console.log("Eres mayor de Edad")
+    } else {
+        console.log("Eres menor de Edad")
+    }
+
+    if(edad >= 18) {
+        console.log("Eres mayor de Edad")
+    } else {
+        console.log("Eres menor de Edad")
+    }
+
+    if(edad < 18) {
+        console.log("Eres menor de Edad")
+    } else {
+        console.log("Eres mayor de Edad")
+    }
+
+    if(edad <= 17) {
+        console.log("Eres menor de Edad")
+    } else {
+        console.log("Eres mayor de Edad")
+    }
+
+
+
+    // IF - ELSE IF - ELSE
+    /*
+        Déjame Dormir 0hrs - 5hrs
+        Buenos Días 6hrs - 11hrs
+        Buenas Tardes 12hrs - 18hrs
+        Buenas Noches 19hrs - 23hrs
+    */
+   let hora = 23;
+   if(hora >= 0 && hora <= 5) {
+        console.log("Déjame Dormir")
+   } else if(hora >= 6 && hora <= 11) {
+        console.log("Buenos Días")
+   } else if(hora >= 12 && hora <= 18) {
+        console.log("Buenas Tardes")
+   } else  {
+        console.log("Buenas Noches")
+   }
+
+   if(hora < 6) {
+        console.log("Déjame Dormir")
+   } else if(hora > 5 && hora < 12) {
+        console.log("Buenos Días")
+   } else if(hora > 11 && hora < 19) {
+        console.log("Buenas Tardes")
+   } else  {
+        console.log("Buenas Noches")
+   }
+
+
+
+   // OPERADOR TERNARIO (condición ? true : false)
+   console.log("Operador Ternario");
+   let eresMayor = (edad >= 18) 
+   ? "Eres mayor de Edad" 
+   : "Eres menor de Edad";
+   console.log(eresMayor)
+
+
+   // SWITCH - CASE
+   /*
+    domingo - 0 
+    lunes - 1
+    martes - 2
+    miercoles - 3
+    jueves - 4
+    viernes - 5
+    sábado - 6
+   */
+   let dia = 20
+
+   switch(dia) {
+    case 0:
+        console.log("Domingo")
+        break;
+    case 1:
+        console.log("Lunes")
+        break;
+    case 2:
+        console.log("Martes")
+        break;
+    case 3:
+        console.log("Miércoles")
+        break;
+    case 4: 
+        console.log("Jueves")
+    case 5: 
+        console.log("Viernes")
+        break; 
+    case 6: 
+        console.log("Sábado")
+        break;
+    default:
+        console.log("El día no existe")
+        break; 
+   }
+
+
+
+
+
+   // CICLOS (LOOPS)
+   // El While y Do-While esta cayendo en desuso en JS, ya que son estructuras más imperativas 
+   // de programación estructura y JS se está haciendo un lenguaje más declarativo y al ser 
+   // multiparadigmas, sobretodo cuando se trabaja a programación orientada a objetos o programación
+   // funcional, se prefiere generalmente usar código más declarativo que imperativo
+   // en la practica While y Do-While se está utilizando
+   // WHILE (ESTRUCTURAS DE REPETICIÓN)
+   let contador = 0;
+   while(contador < 10) {
+    console.log("while " + contador);  // imprime while 0 hasta while 9
+    contador++;
+   }
+
+   console.log(contador) // imprime 10
+   // DO - WHILE (ESTRUCTURAS DE REPETICIÓN)
+   // la primera vez siempre se va a ejecutar el bloque de código que esta entre las llaves del do-while
+   // luego se evalúa la condición
+   do {
+    console.log("do-while " + contador); // imprime do-while 10
+    contador++;
+   } while(contador < 10)
+
+
+
+   // FOR (ESTRUCTURAS DE REPETICIÓN)
+//    for(inicialización de variable; condición; incremento/decremento) {
+//     // bloque de código a ejecutar en cada iteración
+       // sentencias que ejecuta el for
+       // sentencias que ejecuta el for
+//    }
+
+
+//    for(let index = 0; index < array.lenght; index++) {
+//     const elemet = arrray[index];
+//    }
+
+      for(let i = 0; i < 10; i++) {
+        console.log("for " + i) // Imprime los números del 0 al 9 con for al inicio
+      }
+
+      let numeros = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+      for(let i = 0; i < numeros.length; i++) {
+        console.log(numeros[i]); // Imprime cada uno de los elementos del arreglo numeros
+      }
+
+      // Desde ES6 se introdujo variantes del for (ForOf y ForIn)
+      const jon2 = {
+          nombre: "Jon",
+          apellido: "Mircha",
+          edad: 35
+        }
+        
+      // For in me va a permitir recorrer o iterar las propiedades de un objeto (en arreglos no es recomendable usar for-in)
+      // es más para objetos primivitos de JS
+      for (const propiedad in jon2) {
+        console.log(`Key: ${propiedad}, Value: ${jon2[propiedad]}}`); // Imprime las llaves del objeto jon2
+      }
+
+
+      // For of me va a permitir recorrer todos los elementos de cualquier objeto que sea iterable en JS
+      // es más para arreglos (es el uso más común)
+      for (const elemento of numeros) {
+        console.log(elemento);  // Imprime cada uno de los elementos del arreglo numeros
+      }
+
+
+      let cadena = "Hola Mundo"; // Una cadena de texto tambien es un elemento iterable(iterar cada uno de los caracteres)
+      for (const caracter of cadena) {
+        console.log(caracter); // Imprime cada uno de los caracteres de la cadena
+      }          
+
+      // For In es la variante del ciclo For que me va a permitir iterar o recorrer
+      // cada una de las propiedades de un objeto primitivo.
+      // For of me va a servir para recorrer cada uno de los elementos de cualquier objeto JS que sea iterable (que pueda
+      // partirlo en pequeños elementos, como los arreglos, que cada una de sus posiciones es un elemento o como las 
+      // cadenas de texto que cada caracter se puede recorrer) 
+
+
+
+
+
+      // MANEJO DE ERRORES (TRY CATCH FINALLY - ESTRUCTURA DE CONTROL DE FLUJO)
+      //noExiste; // variable no definida, esto genera un error (mensaje rojo "Uncaught ReferenceError: noExiste is not defined")
+      try { // si en el código del try hay algún error, se atrapa en el catch
+        console.log("En el Try se agrega el código a evaluar");
+        noExiste; // variable no definida, esto genera un error (error de sintaxis)
+        console.log("Segundo mensaje en el try");
+      } catch(error) {
+        console.log("Catch captura cualquier error surgido o lanzado en el Try");
+        console.log(error); // Imprime el error generado en el try
+      } finally { // es mas del lado del backend (por ejemplo: Apertura de un archivo o apertura en la conexión a una base de datos)
+        // en el try abrieron la base de datos (independientemente de que si se abrio o no la conexión al archivo o 
+        // a la base de datos) y en el finally cierran la conexión a la base de datos o el cierre del archivo que se está leyendo (como buena práctica)
+        console.log("El bloque Finally se ejecutará siempre al final del bloque try-catch")
+      }
+
+
+      try {
+        let numero = "n";
+        if(isNaN(numero)) { // si no es un número te regresa verdadero y si si es te va a regresar falso
+            throw new Error("El caractér introducido no es un número")
+            // ErrorEvent: Error de evento, EvalError: error que sale de ejecutar cualquier sentencia con la función eval()
+            // RangeError: error de rango, ReferenceError: error de referencia, SyntaxError: error de sintaxis
+        }
+        console.log(numero * numero);
+      } catch(error) {
+        console.log(`Se produjo el siguiente error: ${error.message}`); // Imprime Se produjo el siguiente error: El caractér introducido no es un número
+        console.log(`Se produjo el siguiente error: ${error}`); // Imprime Se produjo el siguiente error: Error: El caractér introducido no es un número
+      }
+
+
+
+
+
+    // BREAK - CONTINUE
+    // BREAK: Detiene la ejecución de un ciclo o una estructura de control de flujo
+    // sales de la estructura de control de flujo en el que estes, es decir, sales del ciclo o del switch-case, etc.
+    const numeros1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+    // CONTINUE: Salta a la siguiente iteración de un ciclo, omitiendo el código que esta debajo del continue en esa iteración
+    // Se salta la iteracion en la condicional donde tu invoques un continue y va a seguir con la ejecucion normal del ciclo hasta que termine.
+    // LA PALABRA BREAK AND CONTINUE NO SE PUEDEN USAR EN LOS METODOS DE LOS ARREGLOS (FOREACH, MAP, FILTER, REDUCE, ETC) PORQUE ES UNA ESTRUCTURA DE CONTROL DE FLUJO QUE SOLO SE PUEDE USAR EN LOS CICLOS (FOR, WHILE, DO-WHILE)
+    // ESTAN DESTINADAS PARA USARLAS EN ESTRUCTURAS DE CONTROL COMO FOR, WHILE, DO-WHILE, IF, SWITCH-CASE, ETC.
+    for(let i = 0; i < numeros.length; i++) {
+        if(i === 5) {
+            break; 
+        }
+        console.log(numeros1[i])
+    }
+    
+    console.log("*****CONTINUE*****")
+    for(let i = 0; i < numeros.length; i++) {
+        if(i === 5) {
+            continue; // se salto el número 6, porque el continue hace que se salte esa iteración y pase a la siguiente, entonces no se imprime el número 6
+        }
+        console.log(numeros1[i])
+    }
+
+
+
+
+
+    // DESTRUCTURACIÓN 
+    let numeros2 = [1,2,3];
+    //esto es SIN destructuración
+    let uno = numeros2[0];
+    dos =  numeros2[1];
+    tres = numeros2[2];
+    console.log(uno, dos, tres); // Imprime 1 2 3
+
+
+    //CON DESTRUCTURACIÓN
+    const [one,two,three] = numeros2;
+    console.log(one, two, three); // Imprime 1 2 3 (igual que arriba pero con menos codigo)
+
+    const persona2 = {
+        nombre2: "Jon", //son propiedades del objeto persona2
+        apellido2: "Mircha", //son propiedades del objeto persona2
+        edad2: 35 //son propiedades del objeto persona2
+    }
+    // LA VARIABLE QUE SE CREA CON DESTRUCTURACIÓN TIENE QUE TENER EL MISMO NOMBRE QUE LA PROPIEDAD DEL OBJETO, SI NO TE VA A DAR UNDEFINED
+    // No importa la posicion en la que se encuentren las propiedades del objeto, lo importante es que el nombre de la variable sea el mismo que el nombre de la propiedad del objeto
+    let { nombre2, edad2, apellido2} = persona2; // Desestructuración de objetos, se crean variables con el mismo nombre de las propiedades del objeto persona2
+    console.log(nombre2, apellido2, edad2); // Imprime Jon Mircha 35 (igual que arriba pero con menos codigo)
+    
+
+
+
+
+    //OBJETOS LITERALES 
+    let nombre3 = "kEnAi",
+    edad3 = 7;
+
+    const perro = {
+        nombre: nombre3, // nombre: "kEnAi"
+        edad: edad3, // edad: 7
+        ladrar: function() {
+            console.log("Guau Guau");
+        }
+    }
+
+    console.log(perro) // Imprime {nombre: "kEnAi", edad: 7, ladrar: ƒ}
+    perro.ladrar(); // Imprime Guau Guau
+    
+    // con la sintaxis de objetos literales, si el nombre de la propiedad es igual
+    const dog = {
+        nombre3, // aqui JS entiende que el nombre de la propiedad es igual al nombre de la variable(su valor va a ser el valor que almacene esa variable), entonces es como si escribiera nombre3: nombre3
+        edad3,
+        raza: "Callejero",
+        // nueva manera de simplificar el metodo de un objeto literal a partir de ES6
+        ladrar() {
+            console.log("Guauuu Guauuu Guauuuuu");
+        }
+    }
+
+    console.log(dog) // Imprime {nombre3: "kEnAi", edad3: 7, raza; 'Callejero', ladrar: ƒ} (igual que el objeto perro pero menos la function)
+
+
+
+    // PARAMETROS REST & OPERADOR SPREAD
+    // parametros REST: me permite representar un número indefinido de argumentos como un arreglo
+    function sumar(a, b, ...c) { // parametros que recibe una funcion 
+        let resultado = a + b;
+
+        // c va a ser un arreglo (esto tambien puede ser con un arrow function en vez de un forEach)
+        c.forEach(function(n) {
+            resultado += n; // resultado = resultado + n
+        })
+        return resultado;
+    }
+
+    console.log(sumar(1, 2)); // Imprime 3
+    console.log(sumar(1, 2, 3)); // Imprime 6
+    console.log(sumar(1, 2, 3, 4)); // Imprime 10
+    console.log(sumar(1, 2, 3, 4, 5)); // Imprime 15
+    console.log(sumar(1, 2, 3, 4, 5, 6)); // Imprime 21
+    console.log(sumar(1, 2, 3, 4, 5, 6, 7)); // Imprime 28
+
+
+    // OPERADOR SPREAD (...) (se ejecuta en cualquier sentencia de nuestro código)
+    const arr1 = [1, 2, 3, 4, 5],
+     arr2 = [6, 7, 8, 9, 0];
+    console.log(arr1, arr2); // Imprime (5) [1, 2, 3, 4, 5] (5) [6, 7, 8, 9, 0]
+    const arr3 = [...arr1,...arr2]; // spread operator (operador de propagación)
+    // crea un nuevo arreglo
+    console.log(arr3); // Imprime (10) [1, 2, 3, 4, 5, 6, 7, 8, 9, 0] (concatena los dos arreglos)
+
+
+
+    
+
+    // ARROWS FUNCTIONS (FUNCIONES FLECHA)
+    // son una nueva forma de escribir funciones anonimas que sean expresadas  (// funcionExpresada(); // ERROR: No se puede invocar una función expresada antes 
+    // de su definición se acostumbra para crear funciones expresadas usar const y no let) 
+    // const funcionExpresada = function() { // aqui es expresada porque se le asigna a una variable, es decir, se le asigna como valor a una variable
+    //    console.log("Esto es un función expresada, es decir una fución que se le ha asignado como valor a una variable, si invocamos está función antes de su definición JS nos dirá 'Cannot access 'funcionExpresada' before initialization'")
+    // }
+    //funcion expresada era así
+    const saludar3 = function () {
+        console.log("Hola");
+    }
+    saludar3(); // Imprime Hola
+
+    //funcion declarada era así
+    // function saludar() {
+    //     console.log("Hola");
+    // }
+    // saludar();
+
+    // ARROW FUNCTION (FUNCION FLECHA)
+    const saludar4 = () => {
+        console.log("Hola");
+    }
+    saludar4(); // Imprime Hola
+    //igual cuando la función solo tiene una sola línea de código, se puede escribir sin llaves y sin return, porque el return es implícito
+    const saludar5 = () => console.log("Hola");
+    saludar5(); // Imprime Hola
+
+    const saludo3 = (nombre) => console.log(`Hola ${nombre}`);
+    saludo3("Irma") // Imprime Hola Irma
+
+    //cuando una funcion flecha tiene un solo parámetro, se pueden omitir los paréntesis. Si tiene ninguna o más de un parámetro, los paréntesis son obligatorios
+    const saludo4 = nombre => console.log(`Hola ${nombre}`);
+    saludo4("Irma") // Imprime Hola Irma
+
+    // const sumar2 = function(a, b) {
+    //     return a + b;
+    // } 
+
+    const sumar2 = (a, b) => a + b; // función flecha con return implícito
+    console.log(sumar2(9, 9)); // Imprime 18
+
+
+    const funcionDeVariasLineas = () => {
+        console.log("Uno");
+        console.log("Dos");
+        console.log("Tres");
+    }
+    funcionDeVariasLineas(); // Imprime Uno Dos Tres
+
+
+    const numeros4 = [1, 2, 3, 4, 5];
+    // con una función flecha como callback en el método forEach de los arreglos
+    numeros4.forEach((elemento, index) => console.log(`El elemento ${elemento} está en la posición ${index}`)); 
+    // Imprime El elemento 1 está en la posición 0, El elemento 2 está en la posición 1, El elemento 3 está en la posición 2, El elemento 4 está en la posición 3, El elemento 5 está en la posición 4  
+
+    //LAS ARROW FUNCTION CAPTURA EL OBJETO THIS EN EL CONTEXTO DONDE SE ENCUENTREN
+    function Perro(){
+        console.log(this); // Imprime el objeto global Window (en el navegador) o el objeto global global (en Node.js)
+    }
+    Perro(); // Imprime el objeto global Window (en el navegador) o el objeto global global (en Node.js)
+    // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+    const perro1 = {
+        nombre: "kEnAi",
+        ladrar: function() {
+            console.log(this); // Imprime el objeto perro1, porque this hace referencia al objeto actual. 
+        }
+    }
+    perro1.ladrar(); // Imprime el objeto perro1, porque this hace referencia al objeto actual
+    // {nombre: 'kEnAi', ladrar: ƒ} eso imprime
+
+    // PERO CON ARROW FUNCTION PASA ESTO
+    const perro2 = {
+        nombre: "kEnAi",
+        ladrar:() => {
+            console.log(this); // Imprime el objeto global Window (en el navegador) o el objeto global global (en Node.js), porque las funciones flecha no tienen su propio this, sino que capturan el this del contexto donde se encuentran, en este caso el contexto es el objeto global
+            // LAS arrow function no tienen su propio this, sino que capturan el this del contexto donde se encuentran, en este caso el contexto es el objeto global, por eso imprime el objeto global Window (en el navegador) o el objeto global global (en Node.js) 
+            // por eso se debe tener mucho cuidado para declarar metodos dentro de objetos literales
+            // porque podemos tener este problema de que el this no haga referencia al objeto actual, 
+            // sino al objeto global, y eso puede generar errores de lógica en nuestro código 
+        }
+    }
+    perro2.ladrar();
+    // Imprime: Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+    // NO DEBERIAS CREAR con arrow function DENTRO DE UN OBJETO LITERAL (NO ES UNA BUENA PRACTICA) CREAR UN METODO A PARTIR DE UNA
+    // ARROW FUNCTION PORQUE LAS ARROW FUNCTION NO TIENEN SU PROPIO THIS, SINO QUE CAPTURAN EL THIS DEL CONTEXTO DONDE SE ENCUENTRAN,
+    // Y EN ESTE CASO EL CONTEXTO ES EL OBJETO GLOBAL, POR LO TANTO EL THIS NO HACE REFERENCIA AL OBJETO ACTUAL, SINO AL OBJETO GLOBAL, 
+    // Y ESO PUEDE GENERAR ERRORES DE LÓGICA EN NUESTRO CÓDIGO
+
+
+    const perro3 = {
+        nombre: "kEnAi",
+        ladrar() {
+            console.log(this); // Imprime el objeto perro3, porque this hace referencia al objeto actual.   
+        }
+    }
+    perro3.ladrar(); // Imprime el objeto perro3, porque this hace referencia al objeto actual)
+    //Asi se deberia declarar un metodo dentro de un objeto literal, con la sintaxis de objetos literales, 
+    // para evitar el problema del this que se tiene con las arrow function, porque las funciones declaradas o 
+    // expresadas si tienen su propio this, entonces el this hace referencia al objeto actual y no al objeto global, y eso evita errores de lógica en nuestro código
+
+
+
+
+
+    //PROTOTIPOS
+    // JS es un lenguaje multiparadigma, es decir, soporta diferentes paradigmas de programación, entre ellos la programación orientada a objetos, y en JS la forma de crear objetos 
+    // es a través de prototipos, no a través de clases como en otros lenguajes de programación orientada a objetos como Java o C#, aunque a partir de ES6 se introdujo la sintaxis 
+    // de clases en JS, pero internamente sigue siendo prototipos
+    // JS es un lenguaje multiparadigma (podemos usar diferentes paradigmas de programacion como la funcional o la orientada a objetos)
+    // una caracteristica de JS es que la orientacion a objetos en el lenguajes es diferentes a otros lenguajes basados en clases como C o Java.
+
+    // las clases en JS, el compilador del lenguaje lo convierte a funciones prototipicas.
+    // POO (Programación Orientada a Objetos) 
+    /* - CLASES - Modelo a seguir 
+       - OBJETOS - Es una instancia de una clase. (es una copia de ese modelo el cual lo estamos usando en el "mundo real")
+       - ATRIBUTOS/PROPIEDADES - Es una característica o propiedad del objeto (son variables dentro de un objeto)
+       - MÉTODOS - son las acciones que un objeto puede realizar (son funciones dentro de un objeto)
+    */
+    // JS es un lenguaje orientado a objetos basado en prototipos, no en clases, aunque a partir de ES6 se introdujo la sintaxis de clases(es para simplificar la escritura de los prototipos),
+    //  pero internamente sigue siendo prototipos
+
+    // PROTOTIPOS ES UN MECANISMO POR EL CUAL UN OBJETO PUEDE HEREDAR PROPIEDADES(O TAMBIEN DICHO ATRIBUTOS) Y MÉTODOS(FUNCIONES) DE UN OBJETO PADRE, 
+    // ES DECIR, UN OBJETO PUEDE SER PROTOTIPO DE OTRO OBJETO, Y EL OBJETO QUE HEREDA LAS PROPIEDADES Y MÉTODOS DEL PROTOTIPO SE LLAMA INSTANCIA DEL PROTOTIPO
+    // POR ejemplo, la herencia se da mediante una cadena de prototipos (copia del prototipo en el cual esta basado)
+    const animal = {
+        nombre: "Snoopy",
+        sonar() {
+            console.log("Hago sonidos por que estoy vivo");
+        }
+    }
+
+    console.log(animal) // Imprime {nombre: "Snoopy", sonar: ƒ}
+    // el prototipo mas primitivo, mas fundamental, primario es el prototipo object es decir un objeto
+
+
+    const animal2 = {
+        nombre: "Lola Bunny",
+        sonar() {
+            console.log("Hago sonidos por que estoy vivo");
+        }
+    }
+    console.log(animal2) // Imprime {nombre: "Lola Bunny", sonar: ƒ}
+
+    //copiar y pegar el codigo de un objeto para crear otro, no es funcional
+    // por eso están las clases.
+
+
+
+    // SIN ASIGNAR LOS METODOS AL PROTOTIPO DE LA FUNCION CONSTRUCTORA
+    // FUNCION CONSTRUCTORA (ES UNA FORMA ANTIGUA DE CREAR OBJETOS EN JS, YA NO SE USA, PERO ES IMPORTANTE CONOCERLA PARA ENTENDER EL FUNCIONAMIENTO DE LAS 
+    // CLASES EN JS, PORQUE LAS CLASES SON UNA SINTAXIS AZUCARADA PARA SIMPLIFICAR LA ESCRITURA DE LAS FUNCIONES CONSTRUCTORAS)
+    // a partir de ella se va a construir nuevas instancias, objetos que sean de este tipo de funcion constructora
+    /*
+    function Animal(nombre, genero) {
+        // ATRIBUTOS O PROPIEDADES
+        this.nombre = nombre;
+        this.genero = genero; 
+        // METODOS
+        this.sonar = function() { // vieja forma de definir un método dentro de una función constructora, no es recomendable porque cada vez que se cree una 
+        // nueva instancia de la función constructora, se va a crear una nueva copia del método sonar, lo cual no es eficiente en términos de memoria
+            console.log("Hago sonidos por que estoy vivo");
+        }
+
+        this.saludar = function() {
+            console.log(`Hola, mi nombre es ${this.nombre}`);
+        }
+    }
+
+    // con la palabra reservada new se crea una nueva instancia de la función constructora Animal, es decir, 
+    // se crea un nuevo objeto basado en el prototipo de la función constructora Animal 
+    const snoopy = new Animal("Snoopy", "Macho"), 
+        lolaBunny = new Animal("Lola Bunny", "Hembra");
+    console.log(snoopy); // // Imprime {nombre: "Snoopy", genero: "Macho", sonar: ƒ} 
+    console.log(lolaBunny); // {nombre: "Lola Bunny", genero: "Hembra", sonar: ƒ} 
+    //console.log(new Animal("Krypto", "Macho")) // Imprime {nombre: "Krypto", genero: "Macho", sonar: ƒ};
+    snoopy.sonar(); // Imprime "Hago sonidos por que estoy vivo"
+    snoopy.saludar(); // Imprime "Hola, mi nombre es Snoopy"
+
+    lolaBunny.sonar(); // Imprime "Hago sonidos por que estoy vivo
+    lolaBunny.saludar(); // Imprime "Hola, mi nombre es Lola Bunny"
+
+    // cuando se piensa en el rendimiento de una aplicación, esto no es buena practica ya que 
+    // la funcion sonar se va a crear una nueva copia en cada instancia que se cree de la función constructora, lo cual no es eficiente en términos de memoria,
+    // entonces lo correcto seria asignarle al prototipo de la funcion constructora Animal el metodo sonar
+    // es decir, sacarlo de allí y asignarlo al prototipo de la función constructora, para que todas las instancias de la función constructora compartan el mismo 
+    // método sonar, y no se cree una nueva copia del método sonar en cada instancia que se cree de la función constructora, lo cual es más eficiente en términos de memoria
+    */
+
+
+
+    // FUNCIÓN CONSTRUCTORA DONDE ASIGNAMOS LOS MÉTODOS AL PROTOTIPO, NO A LA FUNCIÓN COMO TAL
+    function Animal(nombre, genero) {
+        this.nombre = nombre;
+        this.genero = genero; 
+    }
+    // METODOS
+    // metodos agregados al prototipo de la funcion constructora.
+    Animal.prototype.sonar = function() { // vieja forma de definir un método dentro de una función constructora, no es recomendable porque cada vez que se cree una 
+    // nueva instancia de la función constructora, se va a crear una nueva copia del método sonar, lo cual no es eficiente en términos de memoria
+        console.log("Hago sonidos por que estoy vivo");
+    }
+
+    Animal.prototype.saludar = function() {
+        console.log(`Hola, mi nombre es ${this.nombre}`);
+    }
+
+
+    // HERENCIA PROTOTÍPICA
+    function Perro(nombre, genero, tamanio) {
+        this.super = Animal; // variable que va a colgar del this de la funcion y se llama super (para mantener los mismos nombres) 
+        //ahi super va a ser igual a el prototipo Animal el cual me voy a basar para hacer herencia de perro
+        // ESO permite decir que el elemento padre de Perro es Animal 
+        this.super(nombre, genero); // manda a llamar el constructor del elemento de la clase padre
+        this.tamanio = tamanio; 
+    }
+
+    const snoopy = new Animal("Snoopy", "Macho"), 
+        lolaBunny = new Animal("Lola Bunny", "Hembra");
+    
+    console.log(snoopy); // Imprime {nombre: "Snoopy", genero: "Macho"}
+    console.log(lolaBunny); // Imprime {nombre: "Lola Bunny", genero: "Hembra"}
+
+    snoopy.sonar(); // Imprime "Hago sonidos por que estoy vivo"
+    snoopy.saludar(); // Imprime "Hola, mi nombre es Snoopy"
+
+    lolaBunny.sonar(); // Imprime "Hago sonidos por que estoy vivo
+    lolaBunny.saludar(); // Imprime "Hola, mi nombre es Lola Bunny
+
+    
+
+
+
+    // HERENCIA PROTOTÍPICA
+    // la herencia en JS se da a cadena prototipica
+
+
+
+
+
+    </script>
+</body>
+</html>
