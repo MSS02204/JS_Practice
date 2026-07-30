@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projects</title>
+  </head>
+
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      subscribe();
+    " class="js-subscribe-button">
+      Subscribe</button>
+
+    <p>Rock Paper Scissors</p>
+    <a href="09-rock-paper-scissors.html">Click here</a>
+
+    <br><br>
+    <p>Amazon Shippiong Calculator</p>
+    <p>Orders under $40 =+$10 shipping</p>
+
+    <input placeholder="Cost of order" class="js-cost-input" onkeydown=" handleCostKeydown(event);
+    ">
+    <button onclick="
+      calculateTotal();
+    ">Calculate</button>
+    <p class="js-total-cost"></p>
+
+    <script>
+
+      String(25);
+      console.log('25' - 5);
+      console.log('25' + 5);
+
+      window.document
+      window.console.log('window');
+
+      function handleCostKeydown() {
+        //console.log(event.key)
+        if (event.key === 'Enter') {
+          calculateTotal();
+        }
+      }
+
+      function calculateTotal (event) {
+        const inputElement = document.querySelector('.js-cost-input');
+        // aqui obtenemos el texto (valor) )dentro del input (cuadro de texto)
+        let cost = Number(inputElement.value); 
+        //console.log(cost);
+        //console.log(typeof cost); // imprime un string
+
+        if (cost < 40) {
+          cost += 10;
+          //console.log(cost);
+        }
+        
+        document.querySelector('.js-total-cost')
+          .innerHTML = `$${cost}`;
+      }
+
+
+      function subscribe() {
+        const buttonElement = document.querySelector('.js-subscribe-button');
+
+        // se usa innerText para obtener el texto del botón, es mejor por si hay espacios o saltos de línea (innerText te lo entrega sin los espacios ni los saltos de línea). Con innerHTML si hay espacios o saltos de línea, el texto no lo verá igual y no se aplicara los cambios correctamente.
+        if (buttonElement.innerText === 'Subscribe') {
+          buttonElement.innerHTML = 'Subscribed';
+        } else {
+          buttonElement.innerHTML = 'Subscribe';
+        }
+      }
+
+    </script>
+  </body>
+</html>
+
+
