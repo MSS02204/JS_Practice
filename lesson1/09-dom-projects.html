@@ -11,15 +11,16 @@
     " class="js-subscribe-button">
       Subscribe</button>
 
+    <br><br>
     <p>Rock Paper Scissors</p>
     <a href="09-rock-paper-scissors.html">Click here</a>
 
     <br><br>
-    <p>Amazon Shippiong Calculator</p>
-    <p>Orders under $40 =+$10 shipping</p>
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping</p>
+    <p>Orders over $40 = FREE shipping</p>
 
-    <input placeholder="Cost of order" class="js-cost-input" onkeydown=" handleCostKeydown(event);
-    ">
+    <input placeholder="Cost of order" class="js-cost-input" onkeydown=" handleCostKeydown(event);">
     <button onclick="
       calculateTotal();
     ">Calculate</button>
@@ -31,10 +32,11 @@
       console.log('25' - 5);
       console.log('25' + 5);
 
-      window.document
-      window.console.log('window');
+      // window.document
+      // window.console.log('window');
+      // window.alert();
 
-      function handleCostKeydown() {
+      function handleCostKeydown(event) {
         //console.log(event.key)
         if (event.key === 'Enter') {
           calculateTotal();

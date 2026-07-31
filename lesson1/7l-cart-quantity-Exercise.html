@@ -101,26 +101,26 @@
         }
      */
 
-    function updateCartQuantity(change) {
-      // 7l 
-      if(cartQuantity + change > cartMaxQuantity) {
-        alert('The cart is full');
-        return;
-      } 
-      
-      if (cartQuantity + change < cartMinQuantity) { 
-        alert('Not enough items in the cart');
-        return; 
-      } 
-      
-      if (change === 0) {
-        cartQuantity = 0;
-        console.log(`Cart was reset.`); 
-      } else {
-        cartQuantity += change;
+      function updateCartQuantity(change) {
+        // 7l 
+        if(cartQuantity + change > cartMaxQuantity) {
+          alert('The cart is full');
+          return;
+        } 
+        
+        if (cartQuantity + change < cartMinQuantity) { 
+          alert('Not enough items in the cart');
+          return; 
+        } 
+        
+        if (change === 0) {
+          cartQuantity = 0;
+          console.log(`Cart was reset.`); 
+        } else {
+          cartQuantity += change;
+        }
+        console.log(`Cart Quantity: ${cartQuantity}`);
       }
-      console.log(`Cart Quantity: ${cartQuantity}`);
-    }
 
     </script>
   </body>

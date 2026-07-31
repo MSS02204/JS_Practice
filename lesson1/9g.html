@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projects</title>
+  </head>
+
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      subscribe();
+    " class="js-subscribe-button">
+      Subscribe</button>
+
+    <br><br>
+    <p>Rock Paper Scissors</p>
+    <a href="09-rock-paper-scissors.html">Click here</a>
+
+    <br><br>
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping</p>
+    <p>Orders over $40 = FREE shipping</p>
+
+    <input placeholder="Cost of order" class="js-cost-input" onkeydown=" handleCostKeydown(event);">
+    <button onclick="
+      calculateTotal();
+    ">Calculate</button>
+    <p class="js-total-cost"></p>
+
+
+    <input placeholder="Type something" class="js-text-input" onkeyup="handleTextBoxKeyup();">
+    <p class="js-text"></p>
+
+    <script>
+
+      String(25);
+      console.log('25' - 5);
+      console.log('25' + 5);
+
+      // window.document
+      // window.console.log('window');
+      // window.alert();
+
+      function handleCostKeydown(event) {
+        //console.log(event.key)
+        if (event.key === 'Enter') {
+          calculateTotal();
+        }
+      }
+
+      function handleTextBoxKeyup(event) {
+        const inputElementValue = document.querySelector('.js-text-input').value;
+        //  console.log(costValue);
+        document.querySelector('.js-text').innerHTML = inputElementValue;
+      }
+
+      /*
+       * Issue = the calculation is inaccurate.
+       * Fix = calculate the number in cents and then
+       *       convert back to dollars at the end.
+       */
+      function calculateTotal (event) {
+        const inputElement = document.querySelector('.js-cost-input');
+        // aqui obtenemos el texto (valor) )dentro del input (cuadro de texto)
+        //console.log(typeof cost); // imprime un string
+
+        // Convert the numbers to cents by * 100.
+        let cost = Number(inputElement.value) * 100; 
+        //console.log(cost);
+        if (cost < 4000) {
+          cost += 1000;
+          console.log(cost);
+        }
+        
+        // Convert back to dollars at the end.
+        document.querySelector('.js-total-cost')
+          .innerHTML = `$${cost / 100}`;
+      }
+
+
+      function subscribe() {
+        const buttonElement = document.querySelector('.js-subscribe-button');
+
+        // se usa innerText para obtener el texto del botón, es mejor por si hay espacios o saltos de línea (innerText te lo entrega sin los espacios ni los saltos de línea). Con innerHTML si hay espacios o saltos de línea, el texto no lo verá igual y no se aplicara los cambios correctamente.
+        if (buttonElement.innerText === 'Subscribe') {
+          buttonElement.innerHTML = 'Subscribed';
+        } else {
+          buttonElement.innerHTML = 'Subscribe';
+        }
+      }
+
+    </script>
+  </body>
+</html>
+
+

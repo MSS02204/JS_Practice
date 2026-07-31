@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9 Exercises</title>
+</head>
+<body>
+
+  <button>9a</button>
+  <button class="js-button">9b</button>
+  
+  <br><br>
+  <button onclick="
+    buttonElement('heads');
+    /*
+      // sin funcion
+      document.querySelector('.js-chose').innerHTML = 'You chose heads';
+    */
+  " class="js-heads-button">heads</button>
+  
+  <button onclick="
+    buttonElement('tails');
+    /*
+      // sin funcion
+      document.querySelector('.js-chose').innerHTML = 'You chose tails';
+    */
+  " class="js-tails-button">tails</button>
+
+  <p class="js-choice"></p>
+
+  <!-- 9e
+     <input placeholder="Name" class="js-name-input"
+      onkeydown="
+        if (event.key === 'Enter') {
+          // Optional: instead of duplicating this code,
+          // you could also put it in a function.
+          const inputElement = document.querySelector('.js-name-input');
+          document.querySelector('.js-message')
+            .innerHTML = `Your name is: ${inputElement.value}`;
+        }
+      ">
+
+    <button onclick="
+      const inputElement = document.querySelector('.js-name-input');
+      document.querySelector('.js-message')
+        .innerHTML = `Your name is: ${inputElement.value}`;
+    ">Submit</button>
+
+    <p class="js-message"></p>
+  -->
+  
+  <br><br>
+  <input placeholder="Name" onkeydown="handleKeydown(event);">
+  <button onclick="
+    buttonSubmit();
+  " class="js-submit-button">Submit</button>
+  <p class="js-text"></p>
+
+  <script>
+    //9a
+    console.log(document.querySelector('button'));
+
+    //9b
+    document.querySelector('.js-button').innerHTML = '9b done!';
+
+    //9c
+    function buttonElement(chose) {
+      let result = '';
+      if(chose === 'heads'){
+        result ='You chose heads';
+      } else if (chose === 'tails') {
+        result = 'You chose tails';
+      }
+
+      document.querySelector('.js-choice').innerHTML = result;
+    }
+
+    //9d
+    function buttonSubmit() {
+      const inputTextElement = document.querySelector('input').value;
+      // console.log(inputTextElement);
+
+      document.querySelector('.js-text')
+        .innerHTML = `Your name is: ${inputTextElement}`;
+    }
+
+    //9e y 9f
+    function handleKeydown(event){
+      if(event.key === 'Enter') {
+        buttonSubmit();
+      }
+    }
+
+  </script>
+
+  <!--
+    // 9f
+    <body>
+    <input placeholder="Name" class="js-name-input"
+      onkeydown="
+        if (event.key === 'Enter') {
+          displayMessage();
+        }
+      ">
+
+    <button onclick="
+      displayMessage();
+    ">Submit</button>
+
+    <p class="js-message"></p>
+
+    <script>
+      function displayMessage() {
+        const inputElement = document.querySelector('.js-name-input');
+        document.querySelector('.js-message')
+          .innerHTML = `Your name is: ${inputElement.value}`;
+      }
+    </script>
+  </body>
+-->
+  
+</body>
+</html>
