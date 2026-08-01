@@ -1,0 +1,35 @@
+body {
+  background-color: #000;
+  font-family: Arial;
+}
+
+.calculation {
+  color: #fff;
+  font-size: 45px;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.calculator-button {
+  height: 60px;
+  width: 60px;
+  border-radius: 60px;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.gray-button {
+  background-color: rgb(51,51,51);
+  color: #fff;
+}
+
+.orange-button {
+  background-color: rgb(254,160,10);
+  color: #fff;
+}
+
+.clear-button {
+  font-size: 17px;
+}

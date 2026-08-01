@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projects</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+
+      .subscribe-button {
+        border: none; 
+        background-color: black;
+        color: white;
+        padding-top: 10px; 
+        padding-bottom: 10px; 
+        padding-left: 15px; 
+        padding-right: 15px; 
+        font-weight: bold; 
+        border-radius: 50px;
+        cursor: pointer;
+        margin-bottom: 30px;
+      }
+
+      .is-subscribed {
+        background-color: rgb(240,240,240);
+        color: black;
+      }
+
+      .cost-input {
+        font-size: 15px; 
+        /* 
+        padding-top: 10px; 
+        padding-bottom: 10px;
+        padding-left: 10px;
+        padding-right: 10px; 
+        */
+        padding: 10px; 
+      }
+
+      .calculate-button {
+        background-color: green;
+        color: white;
+        border: none;
+        font-size: 15px;
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .error-message {
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="
+      subscribe();
+    " class="js-subscribe-button subscribe-button">
+      Subscribe</button>
+
+    <p>Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping</p>
+    <p>Orders over $40 = FREE shipping</p>
+
+    <input placeholder="Cost of order" class="js-cost-input cost-input" onkeydown=" handleCostKeydown(event);">
+    <button onclick="
+      calculateTotal();
+    " class="calculate-button">Calculate</button>
+    <p class="js-total-cost"></p>
+
+    
+    <!-- Solucion chico: Create an element to display the error message. 
+    <p class="js-error-message error-message"></p>
+    -->
+
+    <p>Rock Paper Scissors</p>
+    <a href="09-rock-paper-scissors.html">Click here</a>
+
+    <script>
+
+      String(25);
+      console.log('25' - 5);
+      console.log('25' + 5);
+
+      // window.document
+      // window.console.log('window');
+      // window.alert();
+
+      function handleCostKeydown(event) {
+        //console.log(event.key)
+        if (event.key === 'Enter') {
+          calculateTotal();
+        }
+      }
+
+      function calculateTotal (event) {
+        const inputElement = document.querySelector('.js-cost-input');
+        const pElement = document.querySelector('.js-total-cost');
+
+        // aqui obtenemos el texto (valor) dentro del input (cuadro de texto)
+        let cost = Number(inputElement.value); 
+        //console.log(cost);
+        //console.log(typeof cost); // imprime un string
+
+        if (cost < 40 && cost >= 0) {
+          cost += 10;
+          //console.log(cost);
+        }
+        
+        if (cost < 0) {
+          pElement.classList.add('error-message');
+          pElement.innerHTML = 'Error: cost cannot be less than $0';
+          return;
+        } else {
+          pElement.classList.remove('error-message');
+          document.querySelector('.js-total-cost')
+            .innerHTML = `$${cost}`;
+        }
+      }
+
+      /*
+      function calculateTotal() {
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+
+        // First, reset all previous messages.
+        document.querySelector('.js-total-cost')
+          .innerHTML = '';
+        document.querySelector('.js-error-message')
+          .innerHTML = '';
+
+        if (cost < 0) {
+          document.querySelector('.js-error-message')
+            .innerHTML = 'Error: cost cannot be less than $0';
+          // If we display an error, we can use return to
+          // end this function immediately. This is called
+          // an "early return" and it makes the code cleaner
+          // because it reduces nesting / indents.
+          return;
+        }
+
+        if (cost < 40) {
+          cost = cost + 10;
+        }
+
+        document.querySelector('.js-total-cost')
+          .innerHTML = `$${cost}`;
+      }
+      */
+
+
+      function subscribe() {
+        const buttonElement = document.querySelector('.js-subscribe-button');
+
+        // se usa innerText para obtener el texto del botón, es mejor por si hay espacios o saltos de línea (innerText te lo entrega sin los espacios ni los saltos de línea). Con innerHTML si hay espacios o saltos de línea, el texto no lo verá igual y no se aplicara los cambios correctamente.
+        if (buttonElement.innerText === 'Subscribe') {
+          buttonElement.innerHTML = 'Subscribed';
+          buttonElement.classList.add('is-subscribed');
+        } else {
+          buttonElement.innerHTML = 'Subscribe';
+          buttonElement.classList.remove('is-subscribed');
+        }
+      }
+
+    </script>
+  </body>
+</html>
+
+
