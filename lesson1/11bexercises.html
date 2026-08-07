@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11b Exercises</title>
+</head>
+<body>
+  
+  <script>
+
+  // 11o
+  /*
+    let words = ['hello', 'world', 'search', 'good'];
+
+    let index = -1;
+
+    // Set the index to -1 at the start (so we'll asume
+    // the string 'search' doesn't exist in the array). 
+    // If we find the string 'search' in the array, we
+    // will update the index
+    for (let i = 0; i < words.length; i++) {
+      if (words[i] === 'search') {
+        index = i;
+      }
+    }
+
+    console.log(index);
+
+    words = ['not', 'found'];
+    index = -1;
+
+    for (let i = 0;  i < words.length; i++) {
+      if (words[i] === 'search') {
+        index = i;
+      }
+    }
+
+    console.log(index);
+    */
+
+    //11p
+    let words = ['hello', 'world', 'search', 'good', 'search'];
+
+    let index = -1;
+
+    /*
+    // Mio
+    let total = 0;
+
+    for (let i = 0; i < words.length; i++) {
+
+      if (total == 1) {
+        break;
+      }
+
+      if (words[i] === 'search') {
+        index = i;
+        total++;
+      } 
+    }
+    */ 
+    
+    for (let i = 0; i < words.length; i++) {
+      if (words[i] === 'search') {
+        index = i;
+        // Once we find 'search', inmediately exit
+        // the loop since we want the index of the
+        // first appearence of 'search'
+        break;
+      } 
+    }
+    
+    console.log(index);
+
+    words = ['not', 'found'];
+    index = -1;
+
+    for (let i = 0;  i < words.length; i++) {
+      if (words[i] === 'search') {
+        index = i;
+        break;
+      }
+    }
+
+    console.log(index);
+
+    // 11q
+    function findIndex(array, word) {
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] === word) {
+          // Instead of creating an accumulator 
+          // variable and updating it in the loop,
+          // we can just return 'i' directly, when 
+          // we find it since this is a function.
+          return i;
+        }
+      }
+
+      // If the function has not returned by now, 
+      // logically that means the word must not 
+      // exist in the array, so we'll return -1.
+      return -1;
+    }
+
+    console.log(findIndex(['green', 'red', 'blue', 'red'], 'red'));
+    console.log(findIndex(['green', 'red', 'blue', 'red'], 'yellow'));
+
+
+    // 11r
+    function removeEgg(foods) {
+      const result = [];
+
+      for (let i = 0; i < foods.length; i++) {
+        // If the string is 'egg', use continue to skip it.
+        if (foods[i] === 'egg') {
+          continue;
+        } 
+
+        //We don't need to have an else here because
+        // the only way to reach this code is if the
+        // if-statement above is false.
+        result.push(foods[i]);
+        
+      }
+
+      return result;
+    }
+
+    console.log(removeEgg(['egg', 'apple', 'egg', 'egg', 'ham']));
+
+    //11s
+    function removeEgg2(foods) {
+      const result = [];
+      let eggsRemoved = 0; 
+
+      for (let i = 0; i < foods.length; i++) {
+        if (foods[i] === 'egg' && eggsRemoved < 2) {
+          eggsRemoved++;
+          continue;
+        } 
+
+        result.push(foods[i]);
+        
+      }
+
+      return result;
+    }
+
+    console.log(removeEgg2(['egg','apple', 'egg', 'egg', 'ham']));
+
+    // 11t
+    function removeEgg3(foods) {
+      // To remove the last 2 'egg', reverse the array first. 
+      const reverseFoods = foods.reverse();
+      
+      const result = [];
+      let eggsRemoved = 0;
+
+      for (let i = 0; i < reverseFoods.length; i++) {
+        if (reverseFoods[i] === 'egg' && eggsRemoved < 2) {
+          eggsRemoved++;
+          continue;
+        }
+        result.push(reverseFoods[i]);
+      }
+      
+      // At the end, remember to .reverse() back the result.
+      return result.reverse();
+    }
+
+    console.log(removeEgg3(['egg','apple', 'egg', 'egg', 'ham']));
+
+    // 11u
+    function removeEgg4(foods) {
+      // To remove the last 2 'egg', reverse the array first. 
+      // const reverseFoods = foods.slice();
+      // reverseFoods.reverse();
+      // Tecnica avanzada: slice() + reverse() in one line
+      const reverseFoods = foods.slice().reverse();
+      
+      const result = [];
+      let eggsRemoved = 0;
+
+      for (let i = 0; i < reverseFoods.length; i++) {
+        if (reverseFoods[i] === 'egg' && eggsRemoved < 2) {
+          eggsRemoved++;
+          continue;
+        }
+        result.push(reverseFoods[i]);
+      }
+      
+      // At the end, remember to .reverse() back the result.
+      return result.reverse();
+    }
+
+    const foods = ['egg','apple', 'egg', 'egg', 'ham'];
+    console.log(removeEgg4(foods));
+    console.log(foods);
+
+    /*
+    // Solucion chino
+    function removeEgg4(foods) {
+      // To prevent modifying the original array, we 
+      // can create a copy of the array using .slice()
+      const foodsCopy = foods.slice();
+      const reverseFoods = foodsCopy.reverse();
+
+      // Advanced technique:
+      // Since foods.slice() results in an array, we
+      // can also use .reverse() directly like this:
+      // foods.slice().reverse();
+
+      // This technique is called "method chaining" 
+      // because we use one method after another 
+      // (like a chain of methods).
+      const result = [];
+      let eggsRemoved = 0;
+
+      for (let i = 0; i < reverseFoods.length; i++) {
+        if (reverseFoods[i] === 'egg' && eggsRemoved < 2) {
+          eggsRemoved++;
+          continue;
+        }
+        result.push(reverseFoods[i]);
+      }
+      
+      // At the end, remember to .reverse() back the result.
+      return result.reverse();
+    }
+
+    const foods = ['egg','apple', 'egg', 'egg', 'ham'];
+    console.log(removeEgg4(foods));
+    console.log(foods);
+    */
+
+
+    //
+
+    // 11v
+    for (let i = 1; i <= 20; i++) {
+      // The trick to this problem is to check if
+      // the number is divisible by 3 and 5 first,
+      // Otherwise, it will always display 'Fizz'.
+      if (i % 3 === 0 && i % 5 === 0) {
+        console.log('FizzBuzz');
+      } else if (i % 3 === 0) {
+        console.log('Fizz');
+      } else if (i % 5 === 0) {
+        console.log('Buzz');
+      }  else {
+        console.log(i);
+      }
+    }
+
+    // 11w (usamos la funcion del ejercicio 11q)
+    function findIndex2(array, word) {
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] === word) {
+          // Instead of creating an accumulator 
+          // variable and updating it in the loop,
+          // we can just return 'i' directly, when 
+          // we find it since this is a function.
+          return i;
+        }
+      }
+
+      // If the function has not returned by now, 
+      // logically that means the word must not 
+      // exist in the array, so we'll return -1.
+      return -1;
+    }
+
+
+    function unique(array) {
+      const result = [];
+      for (let i = 0; i < array.length; i++) {
+        const word = array[i];
+
+        // Using the findIndex2() function from above, we
+        // can check if the string is already in the 
+        // result array. If it's not in the result array 
+        // (index is -1), then add it to the result array.  
+        if (findIndex2(result, word) === -1) {
+          result.push(word);
+        }
+      }
+      return result;
+    }
+
+    console.log(unique(['green', 'red', 'blue', 'red']));
+    console.log(unique(['red', 'green', 'green', 'red']));
+
+    // 11x
+
+  </script>
+</body>
+</html>
