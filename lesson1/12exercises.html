@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 Exercises App</title>
+</head>
+<body>
+  <button class="js-button" onclick="
+    updateButton2();  
+  ">Start</button>   
+
+  <button class="js-add-button" onclick="
+    displayMessage2();
+  ">Add to cart</button>
+  <p class="js-message"></p>
+
+  <br><br>
+  <button onclick="
+    messages++;
+    displayNotification();
+  ">Add</button>
+  <button onclick="
+    if (messages > 0) {
+      messages--;
+
+      // If there are no new messages, stop displaying
+      // the notification in the tab.
+      if (messages === 0) {
+        stopNotification();
+      }
+    }
+  ">Remove</button>
+
+  <script>
+    // 12a
+    const add = function() {
+      console.log(2+3);
+    }
+
+    add();
+    add();
+
+    // 12b
+    function runTwice(fun) {
+      fun();
+      fun();
+    }
+
+    runTwice(function() {
+      console.log('12b');
+    });
+
+    runTwice(add);
+
+    // 12c
+    function updateButton() {
+      // Grouping the JavaScript code into a function
+      // is optional, but it is a bit cleaner.
+      const buttonElement = document.querySelector('.js-button');
+
+      setTimeout(function() {
+        buttonElement.innerHTML = 'Finished!';
+      }, 1000);
+    }
+
+    // 12d
+    function updateButton2() {
+      const button = document.querySelector('.js-button');
+
+      button.innerHTML = 'Loading...';
+
+      setTimeout(function() {
+        button.innerHTML = 'Finished!';
+      }, 1000);
+    }
+
+    // 12e
+    function displayMessage() {
+      const messageElement = document.querySelector('.js-message');
+
+      messageElement.innerHTML = 'Added';
+
+      setTimeout(function() {
+        messageElement.innerHTML = '';
+      }, 2000);
+    }
+
+    // 12f
+    let timeoutId; 
+
+    function displayMessage2() {
+      const messageElement = document.querySelector('.js-message');
+      messageElement.innerHTML = 'Added';
+
+      // First, cancel the previous timeout so that
+      // it doesn't remove the message too quickly.
+      clearTimeout(timeoutId);
+
+      timeoutId = setTimeout(function() {
+        messageElement.innerHTML = '';
+      }, 2000);
+    }
+
+
+    // 12g
+    // Mio, pero esta largo
+    /*
+    const messageElement = document.querySelector('title');
+    
+    setInterval(function() {
+      if (messageElement.innerHTML === '12 Exercises App') {
+        messageElement.innerHTML = '(2) New messages';
+      } else {
+        messageElement.innerHTML = '12 Exercises App';
+      }
+    }, 1000);
+    */
+
+    // chino
+    /*
+    setInterval(function() {
+      if (document.title === '12 Exercises App') {
+        document.title = '(2) New messages';
+      } else {
+        document.title = '12 Exercises App';
+      }
+    }, 1000);
+    */ 
+
+    // 12h
+    // Mio, funciona pero no se si esta bien
+    /*
+    // arriba en los botones estaban
+    messages++;
+    messages--;
+
+    let messages = 2;
+
+    setInterval(function() {
+      if (document.title === '12 Exercises App') {
+        if (messages > 0) {
+          document.title = `(${messages}) New messages`;
+        }
+      } else {
+        document.title = '12 Exercises App';
+      }
+    }, 1000);
+    */
+
+    // chino
+    let messages = 2;
+
+    // Save the intervalId in case we need to cancel it.
+    let intervalId;
+
+    // We'll use this variable to keep track of whether
+    // or not we're displaying the notification.
+    let isDisplayingNotification;
+
+    // Start displaying the notificaction in the tab
+    // when the page first loads.
+    displayNotification();
+
+    function displayNotification() {
+      // If we're already displaying the notification,
+      // stop this function because we don't want to 
+      // create 2 intervals at the same time.
+      if(isDisplayingNotification) {
+        return; 
+      }
+    
+      isDisplayingNotification = true;
+
+      intervalId = setInterval(function() {
+        if (document.title === '12 Exercises App') {
+          document.title = `(${messages}) New messages`;
+        } else {
+          document.title = '12 Exercises App';
+        }
+      }, 1000);
+    }
+
+    function stopNotification() {
+      isDisplayingNotification = false;
+
+      clearInterval(intervalId);
+      document.title = '12 Exercises App';
+    }
+
+
+  </script>
+  
+</body>
+</html>
