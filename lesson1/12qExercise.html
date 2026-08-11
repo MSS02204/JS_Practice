@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 Exercises App</title>
+</head>
+<body>
+  <button class="js-button">Start</button>   
+
+  <button class="js-add-button">Add to cart</button>
+  <p class="js-message"></p>
+
+  <br><br>
+  <button class="js-add-mssgs-button">Add</button>
+  <button class="js-remove-mssgs-button">Remove</button>
+
+  <script>
+    // 12d
+    const button = document.querySelector('.js-button');
+
+    button.addEventListener('click', () => {
+      button.innerHTML = 'Loading...';
+
+      setTimeout(() => {
+        button.innerHTML = 'Finished!';
+      }, 1000);
+    });
+
+    //forma chino
+    /*
+    document.querySelector('.js-button').addEventListener('click', () => {
+      const button = document.querySelector('.js-button');
+
+      // the function below was changed to an arrow function
+      setTimeout(() => {
+        button.innerHTML = 'Finished!';
+      }, 1000);
+    });
+    */
+
+    
+    // 12f
+    let timeoutId; 
+
+    const messageElement = document.querySelector('.js-message');
+    const buttonAddElement = document.querySelector('.js-add-button');
+
+    buttonAddElement.addEventListener('click', () => {
+
+      messageElement.innerHTML = 'Added';
+
+      // First, cancel the previous timeout so that
+      // it doesn't remove the message too quickly.
+      clearTimeout(timeoutId);
+
+      timeoutId = setTimeout(() => {
+        messageElement.innerHTML = '';
+      }, 2000);
+    });
+
+
+    // 12g
+    // chino
+    /*
+    document.addEventListener('click', () => {
+      setInterval(() => {
+        if (document.title === '12 Exercises App') {
+          document.title = '(2) New messages';
+        } else {
+          document.title = '12 Exercises App';
+        }
+      }, 1000);
+    });
+    */
+    
+ 
+    //12h chino
+    /*
+     let messages = 2;
+
+     document.addEventListener('click', () => {
+      setInterval(() => {
+        if (document.title === 'App') {
+          document.title = `(${messages}) New messages`;
+        } else {
+          document.title = 'App';
+        }
+      }, 1000);
+     });
+
+    */
+
+    // chino 12i
+    // CON ADDEVENTLISTENER Y SIN ONCLICK ATTRIBUTE, PERO SIN NOTIFICACION AL CARGAR LA PAGINA, SINO AL PRESIONAR EL BOTON ADD
+    /*
+    let messages = 2;
+
+    // Save the intervalId in case we need to cancel it.
+    let intervalId;
+
+    // We'll use this variable to keep track of whether
+    // or not we're displaying the notification.
+    let isDisplayingNotification;
+
+    const buttonAddMssgElement = document.querySelector('.js-add-mssgs-button');
+    const buttonRemoveMssgElement = document.querySelector('.js-remove-mssgs-button');
+
+    
+    buttonAddMssgElement.addEventListener('click', () => {
+      messages++;
+
+      if(isDisplayingNotification) {
+        return; 
+      }
+
+      isDisplayingNotification = true;
+  
+      intervalId = setInterval(() => {
+        if (document.title === '12 Exercises App') {
+          document.title = `(${messages}) New messages`;
+        } else {
+          document.title = '12 Exercises App';
+        }
+      }, 1000);
+    });
+
+
+
+    buttonRemoveMssgElement.addEventListener('click', () => {
+      if (messages > 0) {
+        messages--;
+        // If there are no new messages, stop displaying
+        // the notification in the tab.
+        if (messages === 0) {
+          isDisplayingNotification = false;
+    
+          clearInterval(intervalId);
+          document.title = '12 Exercises App';
+        }
+      }
+    });
+    */
+
+    let messages = 2;
+
+    // Save the intervalId in case we need to cancel it.
+    let intervalId;
+
+    // We'll use this variable to keep track of whether
+    // or not we're displaying the notification.
+    let isDisplayingNotification;
+    const buttonAddMssgElement = document.querySelector('.js-add-mssgs-button');
+    const buttonRemoveMssgElement = document.querySelector('.js-remove-mssgs-button');
+
+    intervalId = setInterval(() => {
+      if (document.title === '12 Exercises App') {
+        document.title = `(${messages}) New messages`;
+      } else {
+        document.title = '12 Exercises App';
+      }
+    }, 1000);
+
+    buttonAddMssgElement.addEventListener('click', () => {
+      messages++;
+
+      if(isDisplayingNotification) {
+        return; 
+      }
+
+      isDisplayingNotification = true;
+
+      intervalId = setInterval(() => {
+      if (document.title === '12 Exercises App') {
+        document.title = `(${messages}) New messages`;
+      } else {
+        document.title = '12 Exercises App';
+      }
+    }, 1000);
+    });
+
+    buttonRemoveMssgElement.addEventListener('click', () => {
+      if (messages > 0) {
+        messages--;
+        // If there are no new messages, stop displaying
+        // the notification in the tab.
+        if (messages === 0) {
+          isDisplayingNotification = false;
+    
+          clearInterval(intervalId);
+          document.title = '12 Exercises App';
+        }
+      }
+    });
+
+
+
+
+  </script>
+  
+</body>
+</html>
