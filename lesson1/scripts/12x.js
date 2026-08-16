@@ -58,7 +58,14 @@ document.body.addEventListener('keydown', (event) => {
     autoPlay();
     // 12w
   } else if (event.key === 'Backspace') {
+    /* 12W
     resetScore();
+    */ 
+    // 12x
+    // Update 'Backspace' to show the
+    // confirmation message instead of
+    // resetting the score immediately.
+    showResetConfirmation();
   }
 });
 
@@ -145,5 +152,50 @@ function resetScore() {
 const resetButton = document.querySelector('.js-reset-score-button');
 
 resetButton.addEventListener('click', () => {
+  /* 12W
   resetScore();
+  */
+  // 12x
+  // Update the click event listener to
+  // show the confirmation message instead
+  // of restting the score immediately.
+  showResetConfirmation();
 });
+
+
+// Function for showing the confirmation message
+function showResetConfirmation() {
+  const confirmationElement = document.querySelector('.js-reset-confirmation');
+
+  confirmationElement.innerHTML = `Are you sure you want to reset the score? 
+  <button class="js-reset-confirm-yes reset-confirm-button">
+    Yes
+  </button> 
+  <button class="js-reset-confirm-no reset-confirm-button">
+    No
+  </button>`;
+
+  // You could use onclick="..." in the HTML above,
+  // but it's recommended to use .addEventListener()
+  const yesButton = document.querySelector('.js-reset-confirm-yes');
+
+  yesButton.addEventListener('click', () => {
+    resetScore();
+    hideResetConfirmation();
+  });
+
+  const noButton = document.querySelector('.js-reset-confirm-no');
+
+  noButton.addEventListener('click', () => {
+    hideResetConfirmation();
+  });
+
+}
+
+// A helper function (it helps us reuse the
+// code for hiding the confirmation message).
+function hideResetConfirmation() {
+  const confirmationElement = document.querySelector('.js-reset-confirmation');
+  confirmationElement.innerHTML = '';
+
+}
